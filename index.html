@@ -276,6 +276,7 @@ select,textarea{display:block;width:100%;min-height:48px;padding:10px;border:1px
 }
 /* upright closing picture: the line sits in the night sky, the land below carries the index */
 @media(max-aspect-ratio:4/5){footer{padding-top:84px}footer h2{font-size:clamp(32px,9.2vw,84px);line-height:1.36}:lang(en) footer h2{font-size:clamp(30px,8.2vw,72px)}:lang(en) footer h2 span{max-width:7.2em}footer::before{inset:0 0 50%;background:radial-gradient(77% 53% at 22% 32%,#101c3e99,#101c3e00)}footer::after{inset:56% 0 0}}
+@media(min-aspect-ratio:4/5){:lang(en) .title{isolation:isolate}:lang(en) .title::before{content:"";position:absolute;pointer-events:none;z-index:-1;inset:-34% -26%;background:radial-gradient(closest-side,#1c2a3c80 35%,#1c2a3c00)}}
 /* the upright picture has its sky where the title sits, so the title turns to ink */
 @media(max-aspect-ratio:4/5){
  .hero::after{inset:38% 0 0;background:linear-gradient(#14222f00,#14222fd9 70%)}
@@ -384,7 +385,7 @@ select,textarea{display:block;width:100%;min-height:48px;padding:10px;border:1px
       <h2 data-en="From western Sichuan, with communities at the centre.">从川西出发，让保护回到社区。</h2>
       <p class="big" style="margin-top:24px" data-en="Envisioned as an initiative of four young people who explored western Sichuan, Yangtze Together invites peers to listen to communities and co-create practical projects in conservation, living heritage and sustainable livelihoods.">我们希望由参加川西自然探索活动的四位青少年共同发起，邀请更多同龄人倾听沿江社区的真实需求，以自然生态保护、文化传承和社区可持续发展为方向，共同完成一件有用的事。</p>
     </div>
-    <div><h3 data-en="Community needs. Youth-led solutions.">让社区提出问题，让青少年共创答案。</h3>
+    <div><h3 aria-level="2" data-en="Community needs. Youth-led solutions.">让社区提出问题，让青少年共创答案。</h3>
     <div class="go" style="margin-top:20px"><a class="btn" href="#needs"><span data-en="Explore community needs">探索社区需求</span><svg aria-hidden="true"><use href="#r"/></svg></a><a class="btn" href="#about"><span data-en="Our Story">我们的故事</span><svg aria-hidden="true"><use href="#r"/></svg></a></div></div>
   </div>
 </section>
@@ -396,7 +397,7 @@ select,textarea{display:block;width:100%;min-height:48px;padding:10px;border:1px
   <div class="duo">
     <div><p class="big" data-en="Envisioned as an initiative of four young people who explored western Sichuan, Yangtze Together invites peers to listen to communities and co-create practical projects in conservation, living heritage and sustainable livelihoods.">我们希望由参加川西自然探索活动的四位青少年共同发起，邀请更多同龄人倾听沿江社区的真实需求，以自然生态保护、文化传承和社区可持续发展为方向，共同完成一件有用的事。</p>
     <p class="fine" lang="en">In development. Starting with one community and growing through river partnerships.</p></div>
-    <div><h3 data-en="Community needs. Youth-led solutions.">让社区提出问题，让青少年共创答案。</h3>
+    <div><h3 aria-level="2" data-en="Community needs. Youth-led solutions.">让社区提出问题，让青少年共创答案。</h3>
     <div class="go" style="margin-top:20px"><a class="btn" href="#needs"><span data-en="Explore community needs">探索社区需求</span><svg aria-hidden="true"><use href="#r"/></svg></a></div></div>
   </div>
 </section>
@@ -526,7 +527,7 @@ select,textarea{display:block;width:100%;min-height:48px;padding:10px;border:1px
   <p class="big" data-en="Year-one aim: validate a one-community partnership model. These are indicators, not achievements.">首年目标：验证一个社区伙伴模式。以下是将持续公开的指标，而非已取得的成绩。</p>
 </section>
 <section class="sec" data-t="solid">
-  <ul class="gauges"><li><h3 class="v" data-en="Partner communities">合作社区</h3><b aria-hidden="true">—</b><p class="fine" lang="en">Pending verification</p></li><li><h3 class="v" data-en="Youth participants">参与青少年</h3><b aria-hidden="true">—</b><p class="fine" lang="en">Pending verification</p></li><li><h3 class="v" data-en="Completed projects">完成公益项目</h3><b aria-hidden="true">—</b><p class="fine" lang="en">Pending verification</p></li><li><h3 class="v" data-en="Heritage records">生态文化档案</h3><b aria-hidden="true">—</b><p class="fine" lang="en">Pending verification</p></li><li><h3 class="v" data-en="Community benefits">社区实际收益</h3><b aria-hidden="true">—</b><p class="fine" lang="en">Pending verification</p></li></ul>
+  <ul class="gauges"><li><h3 class="v" aria-level="2" data-en="Partner communities">合作社区</h3><b aria-hidden="true">—</b><p class="fine" lang="en">Pending verification</p></li><li><h3 class="v" aria-level="2" data-en="Youth participants">参与青少年</h3><b aria-hidden="true">—</b><p class="fine" lang="en">Pending verification</p></li><li><h3 class="v" aria-level="2" data-en="Completed projects">完成公益项目</h3><b aria-hidden="true">—</b><p class="fine" lang="en">Pending verification</p></li><li><h3 class="v" aria-level="2" data-en="Heritage records">生态文化档案</h3><b aria-hidden="true">—</b><p class="fine" lang="en">Pending verification</p></li><li><h3 class="v" aria-level="2" data-en="Community benefits">社区实际收益</h3><b aria-hidden="true">—</b><p class="fine" lang="en">Pending verification</p></li></ul>
   <p style="margin-top:40px;max-width:44em" data-en="Track volunteer hours, use of deliverables, community feedback and verified benefits; publish an annual report after verification.">同时记录公益服务时长、成果实际使用情况、社区反馈和实际收益；经核实后再发布年度报告。</p>
   <p class="fine" lang="en">In planning. No verified results yet.</p>
 </section>
@@ -539,11 +540,11 @@ select,textarea{display:block;width:100%;min-height:48px;padding:10px;border:1px
 </section>
 <section class="sec" data-t="solid">
   <ul class="defs">
-    <li><h3 data-en="Join the Yangtze Together volunteer network">加入一江共生志愿者网络</h3>
+    <li><h3 aria-level="2" data-en="Join the Yangtze Together volunteer network">加入一江共生志愿者网络</h3>
       <p data-en="Volunteer enrolment and activity registration are in development. When open, participants can select their region, interests and availability, and an adult coordinator will help match activities.">志愿者登记及活动报名系统筹备中。正式开放后，可选择所在地区、兴趣方向和参与时间，并由成年协调人对接适合的活动。</p>
       <div class="go" style="margin-top:20px"><a class="btn" href="#themes"><span data-en="Browse volunteering themes">浏览志愿行动主题</span><svg aria-hidden="true"><use href="#r"/></svg></a></div>
       <p class="fine" lang="en">We are not currently accepting personal information or registrations.</p></li>
-    <li><h3 data-en="Take part from anywhere">无论身在何处，都能参与</h3>
+    <li><h3 aria-level="2" data-en="Take part from anywhere">无论身在何处，都能参与</h3>
       <p data-en="Volunteers in the Yangtze basin can join safe observation and community projects; volunteers overseas can contribute translation, interviews, design, research or stories of their home rivers.">居住在长江流域的志愿者可以在安全的活动中开展观察与社区共创；海外志愿者也可以贡献翻译、采访、设计、研究，或记录自己家乡的河流。</p>
       <div class="go" style="margin-top:20px"><a class="btn" href="#voices"><span data-en="Explore Global Voices">了解全球声音</span><svg aria-hidden="true"><use href="#r"/></svg></a><a class="btn" href="#global"><span data-en="Explore river exchanges">了解跨流域交流</span><svg aria-hidden="true"><use href="#r"/></svg></a></div></li>
   </ul>
@@ -564,7 +565,7 @@ select,textarea{display:block;width:100%;min-height:48px;padding:10px;border:1px
 
 <section class="res silk" id="res" data-t="solid">
   <div>
-    <h3 data-en="Global river conservation resources">全球江河保护资源</h3>
+    <h3 aria-level="2" data-en="Global river conservation resources">全球江河保护资源</h3>
     <p data-en="Explore conservation work across other watersheds.">了解其他流域的保护行动与公益实践。</p>
     <p class="fine" lang="en">Reference organisations, not confirmed partners.</p>
   </div>
@@ -661,12 +662,12 @@ const roll=$('#roll'),paint=$('#paint'),day=$('#day'),sec=$('#communities'),head
 const pic=Object.assign(new Image(),{alt:''});$('#prof').prepend(pic);
 const ar='<svg aria-hidden="true"><use href="#r"/></svg>',tx=(t,a,b,x='')=>`<${t}${x} data-en="${b}">${a}</${t.split(' ')[0]}>`,fn=t=>`<p class="fine" lang="en">${t}</p>`;
 $$('.leaves').forEach(u=>u.innerHTML=THEMES.map(t=>`<li>${tx('h3 class="v"',t[0],t[1])}${tx('p',t[2],t[3])}<a class="more" href="#${t[4]||(u.closest('#p-home')?'volunteer':'join')}">${t[4]?tx('span','探索废弃物再生','Explore reuse'):tx('span','了解志愿参与','Volunteer')}${ar}</a></li>`).join(''));
-$('#projects').innerHTML=PROJECTS.map((p,i)=>`<li><div>${tx('h3',p[1],p[2])}${fn(i?'Proposed, unconfirmed':'Public action theme')}</div>${tx('p',p[3],p[4])}<button class="more" data-project="${i}">${tx('span','查看项目档案','View project profile')}${ar}</button></li>`).join('');
+$('#projects').innerHTML=PROJECTS.map((p,i)=>`<li><div>${tx('h3 aria-level="2"',p[1],p[2])}${fn(i?'Proposed, unconfirmed':'Public action theme')}</div>${tx('p',p[3],p[4])}<button class="more" data-project="${i}">${tx('span','查看项目档案','View project profile')}${ar}</button></li>`).join('');
 $('#areacards').innerHTML=AREAS.map(a=>`<li><div class="hang"><img src="${a[5]}" alt="" loading="lazy">${tx('h3 class="v"',a[1],a[2],` style="color:${a[6]}"`)}</div>${tx('p',a[3],a[4])}<button class="more" data-area="${a[0]}">${tx('span','查看相关需求','Explore needs')}${ar}</button></li>`).join('');
 $('#who').innerHTML=ROLES.slice(0,6).map(r=>`<button data-form="${r[0]}">${tx('b',r[1],r[2])}${tx('span',r[3],r[4])}</button>`).join('');
 $('#orgs').innerHTML=ORGS.map(o=>`<li><div>${tx('h3',o[0],o[1])}${fn(o[1]+'. '+o[4]+'. Prospect.')}</div>${tx('p',o[2],o[3])}<a class="more" href="${o[5]}" target="_blank" rel="noopener noreferrer">${tx('span','访问官网','Official website')}<svg viewBox="0 0 18 18" aria-hidden="true" style="height:15px"><use href="#o"/></svg></a></li>`).join('');
 $('#filters').innerHTML=[['all','全部','All'],...AREAS].map(a=>`<button data-k="${a[0]}" aria-pressed="${a[0]=='all'}" ${bi([a[1],a[2]])}>${a[1]}</button>`).join('');
-$('#needlist').innerHTML=NEEDS.map((n,i)=>`<li data-k="${n[0]}"><div>${tx('h3',n[1],n[2])}${fn('Example, unverified')}</div><div>${tx('p',n[3],n[4])}${tx('p class="sk"','技能：'+n[5],'Skills: '+n[6])}</div><button class="more" data-need="${i}">${tx('span','了解任务详情','Explore task')}${ar}</button></li>`).join('');
+$('#needlist').innerHTML=NEEDS.map((n,i)=>`<li data-k="${n[0]}"><div>${tx('h3 aria-level="2"',n[1],n[2])}${fn('Example, unverified')}</div><div>${tx('p',n[3],n[4])}${tx('p class="sk"','技能：'+n[5],'Skills: '+n[6])}</div><button class="more" data-need="${i}">${tx('span','了解任务详情','Explore task')}${ar}</button></li>`).join('');
 $('#idx').innerHTML=nav.innerHTML;
 $('#meet').innerHTML=`<svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">${RIVERS.map(([,,y],i)=>{let d='';for(let k=0;k<=90;k++){const u=k/90,e=u*u*(3-2*u),w=(1-u)**1.2*Math.min(1,u*5);d+=(k?'L':'M')+(u*1000).toFixed(1)+' '+(y+(50-y)*e+w*(2.6*Math.sin(u*(15+i*2.3)+i*1.7)+1.2*Math.sin(u*37+i))).toFixed(2)}return `<path d="${d}"/>`}).join('')}</svg><ul>${RIVERS.map(r=>tx('li',r[0],r[1],` style="--y:${r[2]}"`)).join('')}</ul>`;
 // one hundred strings: lengths follow a ridge and its reflection, colours follow the hours of the scroll
