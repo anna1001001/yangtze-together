@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一江共生 · Yangtze Together</title>
+<meta name="claude:search" content="Bilingual Chinese and English website for a youth-led Yangtze River initiative, laid out like a Chinese handscroll. It opens on a rendered sunrise, travels one continuous river painting from snow peaks to the estuary, and closes on the river meeting the Milky Way before dawn. Pages cover the story, global voices, action projects, community needs, rivers of the world, impact and volunteering, with filters, profiles and demo forms.">
+<meta name="description" content="由青少年发起，连接不同文化背景的人，从沿江社区出发，守护自然生态、传承江河文化，共创可持续的未来。">
+<meta name="theme-color" content="#e7eef4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314222f'/%3E%3Ccircle cx='21' cy='11' r='5' fill='%23f7b391'/%3E%3Cpath d='M3 24c6-7 9 3 14-2s7-2 12-5' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="robots" content="noindex"><!-- preview: remove this line when the site goes live -->
+<meta property="og:title" content="一江共生 · Yangtze Together"><meta property="og:description" content="江河无国界，守护无边界。 Rivers know no borders. Neither should our care."><meta property="og:type" content="website"><meta property="og:image" content="https://anna1001001.github.io/yangtze-together/a/og.jpg">
+<link rel="preload" as="image" href="a/hero.webp" media="(min-aspect-ratio:4/5)"><link rel="preload" as="font" type="font/woff" href="a/serif.woff" crossorigin>
+<style>
+@font-face{font-family:"Jiang Serif";src:url(a/serif.woff) format("woff");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Jiang Sans";src:url(a/sans.woff) format("woff");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--ink:#14222f;--paper:#e7eef4;--silk:#b4c5d3;--sun:#f7b391;--night:#0d1a2c;
+--serif:"Jiang Serif","Noto Serif SC","Songti SC",STSong,SimSun,serif;
+--sans:"Jiang Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+--gut:max(5vw,20px);--rail:150px;--H:max(440px,calc(100vh - var(--rail)));--W:calc(var(--H)*1.7)}
+@supports(height:100svh){:root{--H:max(440px,calc(100svh - var(--rail)))}.band{--bh:max(500px,74svh)!important}}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:#f7b39166}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}p{text-wrap:pretty}h1,h2,h3{font-family:var(--serif);font-weight:400}
+a{color:inherit;text-underline-offset:7px;text-decoration-thickness:1px}
+button,select,textarea,input{font:inherit;color:inherit}button{cursor:pointer}
+img,canvas,svg{display:block}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+::selection{background:var(--sun);color:var(--ink)}
+.v{writing-mode:vertical-rl}
+:lang(en) .v{writing-mode:horizontal-tb}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:6px 20px;border:1px solid currentColor;background:none;transition:background .25s,color .25s}
+.btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.hero .btn:hover,.dark .btn:hover,footer .btn:hover{background:#fff;color:var(--ink);border-color:#fff}
+.btn{text-decoration:none}
+/* client will replace these notices: English only, small, one class */
+.fine{font-size:12px;line-height:1.5;letter-spacing:.01em;color:#4b5d72;max-width:60em}.dark .fine,.hero .fine,footer .fine{color:#dfe6f0}
+.btn svg{width:18px;height:10px;fill:none;stroke:currentColor;stroke-width:1.3}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:clamp(14px,1.8vw,30px);height:68px;padding:0 var(--gut);color:var(--ink);transition:color .4s,background .4s}
+header[data-tone=white]{color:#fff}
+header[data-tone=solid]{background:var(--paper)}
+header::before{content:"";position:absolute;inset:0 0 -46px;z-index:-2;pointer-events:none;opacity:0;transition:opacity .4s}
+header[data-tone=ink]::before{opacity:1;background:linear-gradient(#e7eef4b8 35%,#e7eef400)}
+header[data-tone=white]::before{opacity:1;background:linear-gradient(#0d1a2c8c 35%,#0d1a2c00)}
+.logo{margin-right:auto;font:600 21px/1 var(--serif);letter-spacing:.06em;text-decoration:none;white-space:nowrap}
+header[data-tone=hero] .logo{align-self:flex-start;writing-mode:vertical-rl;background:#fff;padding:30px 17px 24px;font-size:23px;letter-spacing:.16em}
+:lang(en) header[data-tone=hero] .logo{font-size:17px;letter-spacing:.02em;padding:26px 16px 20px}
+nav{display:flex;gap:clamp(12px,1.7vw,28px)}
+nav a{font-size:15px;line-height:44px;text-decoration:none;white-space:nowrap}
+nav a:hover{text-decoration:underline}
+header button{min-height:44px;min-width:44px;padding:0 4px;border:0;background:none;font-size:15px;white-space:nowrap}
+#menu{display:none}
+
+/* sunrise */
+.hero{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;color:#fff;background:#5c6f86}
+.hero picture,.hero picture img,.hero canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.hero::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(#14222f00,#14222fd4)}
+.hero>div{position:absolute;z-index:1}
+.title{left:calc(var(--gut) + 104px);top:13vh;display:flex;gap:clamp(14px,1.6vw,26px);flex-direction:row-reverse;justify-content:flex-end}
+.title h1{font-size:min(11.6vh,9vw,calc((87vh - 220px)/5.35));line-height:1;font-weight:300;letter-spacing:.06em}
+.sub{font:400 clamp(16px,2vh,20px)/1.5 var(--serif);letter-spacing:.22em;align-self:flex-end;padding-bottom:.4em}
+:lang(en) .title{flex-direction:column;top:auto;bottom:34%;left:var(--gut);gap:18px}
+:lang(en) .title h1{font-size:clamp(48px,min(7.2vw,12vh),118px);letter-spacing:-.02em;line-height:1.02;max-width:6.4em}
+:lang(en) .sub{letter-spacing:0;align-self:flex-start;padding:0}
+.foot{inset:auto var(--gut) 0;display:grid;grid-template-columns:minmax(0,35em) auto;justify-content:space-between;align-items:end;gap:10px 48px;padding-bottom:18px}
+.say{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.disc{display:grid;place-items:center;width:128px;height:128px;border-radius:50%;background:linear-gradient(160deg,#ffe3cb,#f5a884);color:var(--ink);font:500 18px/1.4 var(--serif);text-align:center;text-decoration:none;transition:transform .5s cubic-bezier(.16,1,.3,1),filter .5s}
+.disc span{max-width:4.2em;word-break:keep-all}:lang(en) .disc span{max-width:5.6em;font-size:17px}.disc:hover{transform:translateY(-8px);filter:brightness(1.07)}
+.cap{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px;font-size:13px}
+.cap button{min-height:44px;border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+
+/* handscroll */
+#communities{position:relative}
+.stick{position:sticky;top:0;height:100vh;height:100svh;min-height:calc(440px + var(--rail));display:flex;flex-direction:column;background:var(--paper)}
+#roll{flex:1;overscroll-behavior-x:contain;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:none}
+#roll::-webkit-scrollbar{display:none}
+.pin #roll{overflow:hidden;scroll-snap-type:none}
+#roll:focus-visible{outline-offset:-5px}
+.lead{flex:none;position:relative;width:clamp(300px,40vw,680px);height:var(--H);padding:calc(68px + 3vh) clamp(28px,3.4vw,60px) clamp(22px,4vh,44px) var(--gut);display:flex;flex-direction:column;justify-content:space-between;gap:20px;scroll-snap-align:start;border-right:clamp(12px,1.6vw,26px) solid var(--silk)}
+h2{font-size:clamp(40px,8vh,82px);line-height:1.34;font-weight:300;letter-spacing:.06em;word-break:keep-all}
+.lead h2{align-self:flex-end;height:6.7em}
+:lang(en) h2{font-size:clamp(34px,3.6vw,62px);line-height:1.1;letter-spacing:-.015em;word-break:normal}
+:lang(en) .lead h2{align-self:flex-start;height:auto}
+.lead p{max-width:24em}.lead b{font-weight:500;color:#8d3f2b}
+.paint{flex:none;position:relative;width:calc(var(--W)*var(--e,5));height:var(--H);overflow:hidden;background:#9fb4c6;user-select:none}
+.paint>img{position:absolute;top:0;height:100%;width:calc(var(--W) + 1px);left:calc(var(--W)*var(--i));max-width:none;pointer-events:none}
+.snap{position:absolute;top:0;width:1px;height:1px;scroll-snap-align:start}
+.stop{position:absolute;top:calc(68px + 2.5vh);left:calc(var(--W)*var(--a) + var(--gut));display:flex;align-items:flex-end;gap:clamp(18px,2vw,34px);width:min(560px,calc(100vw - 2*var(--gut)))}
+.stop::before{content:"";position:absolute;inset:-16% -18% -34% -24%;background:radial-gradient(closest-side,var(--mist) 18%,color-mix(in srgb,var(--mist) 62%,transparent) 56%,color-mix(in srgb,var(--mist) 18%,transparent) 84%,transparent);z-index:-1}
+.stop{z-index:1}
+.stop h3{flex:none;font-size:min(10.6vh,88px);line-height:1.08;font-weight:400;letter-spacing:.05em}
+:lang(en) .stop{flex-direction:column;align-items:flex-start;gap:14px;width:min(620px,calc(100vw - 2*var(--gut)))}
+:lang(en) .stop h3{flex:initial;font-size:clamp(36px,min(4.6vw,7.4vh),76px);line-height:1.04;letter-spacing:-.02em}
+.stop p{max-width:19em;font-size:17px;line-height:1.75}:lang(en) .stop p{max-width:min(30em,calc(var(--W)*.42 - var(--gut)));line-height:1.55}
+:lang(en) .stop:nth-of-type(n+4) h3{max-width:calc(var(--W)*.42 - var(--gut))}
+.stop .fine{font-size:12px;line-height:1.5;margin-bottom:6px;max-width:none}.stop .btn{margin-top:16px}
+.birds{position:absolute;left:calc(var(--W)*3.48);top:24%;width:calc(var(--H)*.36);overflow:visible;fill:none;stroke:#4b3a52;stroke-width:2;stroke-linecap:round;animation:fly 46s linear infinite}
+.birds path{transform-box:fill-box;transform-origin:50% 60%;animation:flap 1.5s ease-in-out infinite alternate;animation-delay:calc(var(--k)*-.37s)}
+.boat{position:absolute;left:calc(var(--W)*4.40);top:77%;width:calc(var(--H)*.15);animation:bob 6s ease-in-out infinite alternate}
+@keyframes fly{from{transform:translate(-30%,14%);opacity:0}9%{opacity:1}50%{transform:translate(50%,-12%)}88%{opacity:1}to{transform:translate(130%,-34%);opacity:0}}
+@keyframes flap{to{transform:scaleY(.35)}}
+@keyframes bob{from{transform:translateY(-1px) rotate(-.7deg)}to{transform:translateY(3px) rotate(.9deg)}}
+.still *{animation-play-state:paused!important}
+
+/* the day, as navigation */
+.rail{flex:none;height:var(--rail);padding:0 var(--gut);display:grid;grid-template-columns:48px minmax(0,1fr) 48px auto;column-gap:clamp(8px,2vw,32px);align-items:center;align-content:center}
+.rail>button{width:48px;height:48px;border:0;background:none;display:grid;place-items:center}
+.rail>button svg{width:30px;height:14px;fill:none;stroke:currentColor;stroke-width:1.3}
+.rail>button:disabled{opacity:.25;cursor:default}
+#day{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+#day svg{position:absolute;left:0;top:0;width:100%;height:34px;overflow:visible;pointer-events:none}
+#day path{fill:none;stroke:#14222f80;stroke-width:1;vector-effect:non-scaling-stroke}
+#orb{position:absolute;left:0;top:0;width:26px;height:26px;margin:-13px;border-radius:50%;box-shadow:0 3px 12px #14222f40;pointer-events:none}
+#day button{min-height:84px;padding:38px 0 0;border:0;background:none;line-height:1.35;font-size:15px;color:#41536a}
+#day button i{display:block;font:400 18px/1.4 var(--serif);color:var(--ink);letter-spacing:.1em}
+:lang(en) #day button i{letter-spacing:0}
+#day button[aria-current]{color:var(--ink)}#day button[aria-current] i{font-weight:700}
+dialog h3+.fine{margin-bottom:14px}.rail .fine{max-width:none;text-wrap:wrap;grid-column:1/-1;margin:8px auto 0;text-align:center}
+.skip{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 4px;text-decoration:none;white-space:nowrap;font-size:15px}.skip:hover span{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}
+.skip svg{width:14px;height:18px;fill:none;stroke:currentColor;stroke-width:1.3}
+
+/* after the scroll */
+.res{padding:clamp(72px,10vw,150px) var(--gut);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:36px 7vw;align-items:start}
+.res h3{font-size:clamp(30px,3.2vw,50px);line-height:1.3;font-weight:300;margin-bottom:16px}
+.res h3+p{margin-bottom:10px}
+.res a{display:grid;grid-template-columns:minmax(0,1fr) auto 18px;align-items:baseline;gap:2px 22px;padding:18px 0;border-bottom:1px solid #14222f55;font:300 clamp(24px,2.8vw,42px)/1.3 var(--serif);text-decoration:none;transition:padding .5s cubic-bezier(.16,1,.3,1)}
+.res a i{font:400 16px/1.4 var(--sans);color:#41536a}:lang(en) .res a i{display:none}
+.res a:hover{padding-left:18px}.res a svg{align-self:center;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.2}
+
+/* shared page parts */
+.sec{padding:clamp(72px,9vw,140px) var(--gut)}.sec+.sec:not(.silk,.dark){padding-top:0}
+.silk{background:#d3dfe8}.dark{background:var(--night);color:#fff}
+.silk+.sec:not(.silk,.dark),.dark+.sec:not(.silk,.dark){padding-top:clamp(72px,9vw,140px)!important}
+.sec h2{font-size:clamp(34px,4.6vw,72px);line-height:1.28;text-wrap:balance;overflow-wrap:anywhere}:lang(en) .sec h2{font-size:clamp(32px,4vw,62px);line-height:1.1}
+.sec h3{font-size:clamp(26px,2.5vw,38px);line-height:1.32;font-weight:400;letter-spacing:.03em;text-wrap:balance}:lang(en) .sec h3{letter-spacing:-.01em;line-height:1.2}
+.big{font:300 clamp(20px,1.75vw,27px)/1.95 var(--serif);max-width:34em}:lang(en) .big{line-height:1.6}
+.go{display:flex;flex-wrap:wrap;gap:14px 18px;margin-top:34px}
+.sec .fine{margin-top:20px}
+.duo{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px 8vw;align-items:end}
+.head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 8vw;align-items:end;margin-bottom:clamp(40px,5vw,76px)}
+/* the paper of the page climbs into the picture and carries its title */
+.band{--bh:max(500px,74vh);--c:7;position:relative;margin-bottom:-1px;height:var(--bh);overflow:hidden;background:#9fb4c6}
+.band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 60%}
+.band h1{position:absolute;left:calc(var(--gut) - clamp(10px,1.4vw,24px));bottom:-1px;margin:0;max-height:calc(100% - 84px);background:var(--paper);padding:clamp(26px,4vh,44px) clamp(12px,1.5vw,26px) 10px;font:300 min(66px,calc((var(--bh) - 150px)/var(--c)/1.07))/1.42 var(--serif);letter-spacing:.06em;word-break:keep-all;outline:0}
+:lang(en) .band h1{word-break:normal;max-width:min(13em,calc(100vw - 2*var(--gut) + 20px));font-size:clamp(34px,min(4.8vw,8svh),76px);line-height:1.08;letter-spacing:-.02em;padding:clamp(20px,3vh,36px) clamp(24px,3vw,48px) 12px clamp(10px,1.4vw,24px)}
+.band+.sec{padding-top:clamp(30px,4vw,60px)}
+/* one hundred strings, coloured by the hours of the day */
+.strings{display:block;width:100%;height:clamp(190px,30vw,400px);overflow:visible}
+.strings line{vector-effect:non-scaling-stroke;stroke-width:1.6}
+.hear{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:40px 5vw;align-items:end;overflow:hidden}
+.hear .strings{width:calc(100% + var(--gut))}
+/* ruled columns, as in an old printed book */
+.leaves{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-left:1px solid #14222f66}
+.leaves li{display:flex;flex-direction:column;gap:22px;padding:6px clamp(14px,1.4vw,24px) 8px;border-right:1px solid #14222f66}
+.leaves h3{align-self:flex-start;height:10.6em;font-size:clamp(25px,2.2vw,34px)}:lang(en) .leaves h3{height:auto;min-height:4.8em;font-size:clamp(21px,1.75vw,28px)}
+.leaves p{font-size:15px;line-height:1.75;flex:1}:lang(en) .leaves p{line-height:1.55}
+ol,ul,dl,dd{margin:0;padding:0;list-style:none}
+.more{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:none;text-align:left;text-decoration:underline}.more svg{flex:none;width:18px;height:10px;fill:none;stroke:currentColor;stroke-width:1.3;transition:transform .4s cubic-bezier(.16,1,.3,1)}.more:hover svg{transform:translateX(6px)}
+.rows li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.35fr) auto;gap:8px 5vw;align-items:baseline;padding:28px 0;border-bottom:1px solid #14222f55}.rows li:first-child{border-top:1px solid #14222f55}
+.rows h3{font-size:clamp(24px,2.25vw,34px)}.rows .fine{margin-top:6px}.rows .sk{font-size:15px;color:#41536a;margin-top:6px}
+.defs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(34px,4vw,60px) 7vw}.defs.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(34px,4vw,60px) 5vw}
+.defs h3{margin-bottom:8px}.defs p{max-width:28em}
+/* five questions, read right to left */
+.five{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px 6vw}
+.five ol{writing-mode:vertical-rl;display:flex;flex-direction:column;gap:clamp(18px,3.4vw,58px);font:300 clamp(21px,2.05vw,31px)/1.5 var(--serif);letter-spacing:.08em}
+:lang(en) .five{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}:lang(en) .five ol{writing-mode:horizontal-tb;gap:0;letter-spacing:0;line-height:1.35}:lang(en) .five li{padding:18px 0;border-bottom:1px solid #14222f55}
+/* steps along a wave */
+.flow{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));margin-top:clamp(56px,6vw,96px)}
+.flow svg{position:absolute;inset:0 0 auto;width:100%;height:56px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.3}.flow path{vector-effect:non-scaling-stroke}
+.flow li{position:relative;padding:74px 10px 0;text-align:center;font:400 clamp(18px,1.6vw,23px)/1.4 var(--serif)}
+.flow li::before{content:"";position:absolute;left:50%;top:7px;width:15px;height:15px;margin-left:-7.5px;border-radius:50%;background:var(--sun);box-shadow:0 3px 10px #14222f40}.flow li:nth-of-type(even)::before{top:35px}
+/* four hanging scrolls */
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.6vw,44px)}
+.four li{display:flex;flex-direction:column;gap:14px}
+.hang{position:relative;padding:20px 0 26px;background:#fff}.hang::after{content:"";position:absolute;inset:auto -9px -9px;height:9px;border-radius:5px;background:var(--ink)}
+.hang img{width:100%;height:auto;aspect-ratio:8/14;object-fit:cover}
+.hang h3{position:absolute;right:10%;top:calc(20px + 7%);font-size:clamp(34px,4vw,62px);line-height:1.1;letter-spacing:.14em}:lang(en) .hang h3{left:9%;right:auto;font-size:clamp(22px,2.4vw,38px);letter-spacing:-.01em}
+.four p{margin-top:16px}
+/* who can join */
+.who{display:flex;flex-wrap:wrap;gap:22px clamp(28px,5vw,84px)}
+.who button{padding:0;border:0;background:none;text-align:left;min-height:44px}.who b{display:block;font:300 clamp(34px,4.4vw,66px)/1.25 var(--serif)}.who button:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+.tabs{display:flex;flex-wrap:wrap;gap:6px 30px;margin-bottom:30px}.tabs button{min-height:46px;padding:0;border:0;border-bottom:2px solid transparent;background:none;font:400 21px/1.4 var(--serif);color:#41536a}.tabs [aria-pressed=true]{color:var(--ink);border-color:var(--ink);font-weight:600}
+/* rivers meeting */
+.meet{position:relative;height:clamp(520px,62vh,680px);margin:clamp(36px,5vw,70px) calc(-1*var(--gut)) 0}
+.meet svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#b9cbe6;stroke-width:1.5}.meet path{vector-effect:non-scaling-stroke}.meet path:first-child{stroke:var(--sun);stroke-width:4;stroke-linecap:round}
+.meet li{position:absolute;left:var(--gut);top:calc(var(--y)*1%);transform:translateY(-118%);font:400 clamp(17px,1.5vw,22px)/1.3 var(--serif)}.meet li:first-child{font-size:clamp(26px,2.8vw,40px);color:var(--sun)}
+/* staff gauges standing at zero */
+.gauges{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 2vw;padding:0 var(--gut);margin:0 calc(-1*var(--gut));background:linear-gradient(to top,#a9bfd0 0 64px,transparent 64px)}
+.gauges li{position:relative;display:flex;align-items:flex-end;gap:16px;padding-bottom:64px}
+.gauges li::before{content:"";flex:none;width:30px;height:clamp(230px,40vh,360px);background:linear-gradient(var(--ink),var(--ink)) 0 0/1.5px 100% no-repeat,repeating-linear-gradient(to top,var(--ink) 0 1px,transparent 1px 10px) 0 100%/12px 100% no-repeat,repeating-linear-gradient(to top,var(--ink) 0 1.5px,transparent 1.5px 50px) 0 100%/28px 100% no-repeat}
+.gauges h3{padding-bottom:30px}:lang(en) .gauges h3{font-size:clamp(19px,1.7vw,26px)}
+.gauges b{position:absolute;left:0;bottom:14px;font:400 24px/1.4 var(--serif)}.gauges .fine{position:absolute;left:38px;bottom:22px;margin:0;color:#26384b}
+.safe{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px 6vw;align-items:center}.safe h2{font-size:clamp(34px,3.6vw,56px)}:lang(en) .safe{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+.tale{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px 6vw;align-items:end}.tale img{width:100%;height:clamp(260px,36vw,520px);object-fit:cover;margin-bottom:24px}.tale p{margin:8px 0 4px;max-width:34em}
+
+/* before dawn: the river runs on into the Milky Way */
+footer{position:relative;color:#fff;background:var(--night);min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;gap:60px;padding:clamp(104px,15vh,160px) var(--gut) 24px;overflow:hidden}
+footer picture,footer picture img,footer canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+footer::before{content:"";position:absolute;inset:0 30% 30% 0;z-index:1;background:radial-gradient(72% 61% at 26% 24%,#101c3e99,#101c3e00)}
+footer::after{content:"";position:absolute;inset:62% 0 0;z-index:1;background:linear-gradient(#171a3600,#171a36e6)}
+footer>h2,footer>div{position:relative;z-index:2}
+footer h2{font-size:clamp(40px,min(5.6vw,10.4vh),104px);line-height:1.32;letter-spacing:.08em}footer h2 span{display:block}
+:lang(en) footer h2{font-size:clamp(34px,min(4.3vw,8.4vh),80px);line-height:1.08;letter-spacing:-.02em}:lang(en) footer h2 span{max-width:8.4em}
+.idx{display:flex;flex-wrap:wrap;gap:0 clamp(18px,2.4vw,40px);margin-bottom:12px}.idx a{line-height:44px;text-decoration:none}.idx a:hover{text-decoration:underline}
+footer .fine{max-width:96em}
+
+dialog{width:min(600px,calc(100vw - 32px));max-height:90svh;border:0;padding:0;background:#fff;color:var(--ink);overflow:auto}
+dialog::backdrop{background:#0d1a2cb8}
+dialog>div{padding:clamp(22px,4vw,40px)}
+dialog>img{width:100%;height:210px;object-fit:cover;object-position:50% 40%}
+dialog h3{font-size:36px;line-height:1.25;margin:2px 40px 12px 0}
+dialog p+p{margin-top:12px}dialog .fine{margin-top:0}dialog .btn{margin-top:22px}
+.x{position:absolute;right:12px;top:12px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;display:grid;place-items:center}
+.x svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.4}
+label{display:block;margin-top:16px}
+select,textarea{display:block;width:100%;min-height:48px;padding:10px;border:1px solid var(--ink);background:#fff;border-radius:0}
+.ck{display:flex;gap:10px;align-items:start}.ck input{width:20px;height:20px;margin:5px 0;flex:none;accent-color:var(--ink)}
+#toast{position:fixed;z-index:9;left:50%;bottom:28px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);padding:12px 24px;background:#fff;color:var(--ink);box-shadow:0 8px 34px #14222f55;visibility:hidden}
+#toast.on{visibility:visible}
+
+@media(max-width:1180px){
+ #menu{display:block}
+ nav{display:none;max-height:100vh;max-height:100svh;overflow-y:auto;position:absolute;inset:0 0 auto;z-index:-1;background:var(--paper);color:var(--ink);padding:84px var(--gut) 28px;flex-direction:column;align-items:flex-end;gap:0}
+ nav.open{display:flex}nav a{font:300 25px/52px var(--serif)}
+ header.open{color:var(--ink)!important}.leaves{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:48px}.rows li{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}.rows li>:last-child{grid-column:2;justify-self:start}
+}
+@media(max-width:760px){
+ :root{--rail:150px}
+ header[data-tone=hero] .logo{font-size:19px;padding:22px 13px 18px}
+ .title{left:calc(var(--gut) + 72px)}
+ .foot{grid-template:"p p" auto "b d" auto "c c" auto/minmax(0,1fr) auto;gap:16px 20px;padding-bottom:6px}.say{display:contents}.say p{grid-area:p}.say .btn{grid-area:b;align-self:center;justify-self:start}.disc{grid-area:d}.cap{grid-area:c;flex-wrap:nowrap}.cap .fine{font-size:11px}.cap button{flex:none}
+ .disc{width:104px;height:104px;font-size:16px}
+ .lead{width:78vw}h2{font-size:min(6.4vh,50px)}
+ .stop{top:84px;left:calc(var(--W)*var(--m) + var(--gut));flex-direction:column;align-items:flex-start;gap:0;height:calc(var(--H) - 84px - 20px);justify-content:space-between}
+ .stop h3{font-size:min(7.4vh,58px)}
+ :lang(en) .stop{justify-content:space-between}
+ .stop::before{display:none}.stop h3{position:relative;z-index:0}.stop h3::before{content:"";position:absolute;z-index:-1;inset:-14% -75%;background:radial-gradient(closest-side,var(--mist) 30%,transparent)}:lang(en) .stop h3::before{inset:-60% -20%}
+ .stop>div{padding:14px 16px 16px;margin:0 -4px;background:var(--mist2);width:calc(100% + 8px)}
+ :lang(en) .stop p,:lang(en) .stop:nth-of-type(n+4) h3{max-width:none}:lang(en) #day button i{font-size:15px}
+ .stop p{font-size:16px}.stop .btn{margin-top:10px}
+ .boat{left:calc(var(--W)*4.66);top:61%}.birds{left:calc(var(--W)*3.44);top:33%;width:calc(var(--H)*.24)}
+ .rail{grid-template-columns:minmax(0,1fr);padding:0 10px}.rail>button{display:none}
+ #day button{font-size:13px;min-height:78px}#day button i{font-size:16px}
+ .rail .fine{grid-column:1;margin:4px 0 0;font-size:11px;line-height:1.35;text-align:left;padding:0 100px 0 6px;min-height:32px;display:flex;align-items:center}.skip{position:absolute;right:4px;bottom:6px;min-height:44px;font-size:14px;gap:4px}
+ .duo,.head,.hear,.five,:lang(en) .five,.safe,:lang(en) .safe,.tale,.defs,.defs.three{grid-template-columns:minmax(0,1fr)}
+ .sec{padding-top:72px;padding-bottom:72px}.sec h2{font-size:clamp(28px,8.6vw,48px)}:lang(en) .sec h2{font-size:clamp(28px,8.2vw,46px)}.more{font-size:15px;gap:8px}.band{--bh:max(430px,66svh)!important}.band+.sec{padding-top:26px}
+ .band h1{font-size:min(46px,calc((var(--bh) - 136px)/var(--c)/1.07))}
+ .leaves{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}.leaves h3{font-size:24px;height:10.4em}.leaves li{padding:4px 14px 4px}:lang(en) .leaves h3{font-size:21px;min-height:3.6em}
+ .rows li{grid-template-columns:minmax(0,1fr);padding:22px 0}.rows li>:last-child{grid-column:1}
+ .hear .strings,.strings{width:calc(100% + 2*var(--gut));margin:0 calc(-1*var(--gut))}
+ .five ol{justify-self:center;gap:20px;font-size:min(5.4vw,21px)}
+ .four{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 26px}.four p{font-size:15px;line-height:1.65}
+ .flow{display:block;margin-top:40px;padding-left:34px}.flow svg{display:none}.flow::before{content:"";position:absolute;left:7px;top:16px;bottom:16px;width:1px;background:currentColor}.flow li{padding:9px 0;text-align:left;font-size:21px}.flow li::before,.flow li:nth-of-type(even)::before{left:-34px;top:16px;margin:0}
+ .gauges{grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:0 10px 0 var(--gut)}.gauges li{gap:4px}.gauges li::before{width:16px;height:270px;background-size:1.5px 100%,7px 100%,14px 100%}.gauges h3{font-size:22px;letter-spacing:.04em}:lang(en) .gauges h3{writing-mode:vertical-rl;font-size:18px;padding-bottom:20px}.gauges .fine{display:none}.gauges li:first-child .fine{display:block;left:0;bottom:4px;white-space:nowrap}.gauges b{bottom:24px;line-height:1.2}
+ .meet{height:600px}.res a{grid-template-columns:minmax(0,1fr) 18px;gap:0 14px}.res a i{grid-row:2}
+ .idx{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:0}:lang(en) .idx{grid-template-columns:repeat(2,auto)}.idx a{font-size:15px}
+ footer{gap:40px;padding-bottom:14px}footer .fine{font-size:11px}
+ .res{grid-template-columns:minmax(0,1fr)}
+}
+/* the longer English menu reaches the cliff: let the morning haze run behind it */
+@media(min-width:1181px){:lang(en) header[data-tone=hero]::before{opacity:1;background:linear-gradient(#f3dfdcb0 35%,#f3dfdc00)}}
+/* short screens */
+@media(max-height:560px) and (orientation:landscape){:lang(en) .title{top:auto;bottom:50%;gap:8px}:lang(en) .title h1{font-size:36px;max-width:none}footer{padding-top:72px!important;gap:14px!important}.idx{grid-template-columns:repeat(4,auto)!important}:lang(en) footer h2{font-size:30px}:lang(en) footer h2 span{max-width:none}.birds{display:none}}
+@media(max-width:374px){footer{padding-top:70px!important;gap:18px!important}:lang(en) footer h2{font-size:24px!important}:lang(en) footer h2 span{max-width:none!important}}
+@media(max-width:1180px) and (max-height:560px){nav.open{flex-flow:row wrap;justify-content:flex-end;gap:0 30px;padding-top:70px}}
+@media(max-height:720px) and (min-width:761px){:lang(zh) .lead{flex-direction:row-reverse;align-items:flex-end}:lang(zh) .lead h2{align-self:flex-start;flex:none}}
+@media(max-height:700px) and (max-width:760px){
+ .stop{top:63px;height:calc(var(--H) - 83px)}:lang(en) .stop h3{font-size:30px}.birds{top:36%}
+}
+@media(max-width:374px){
+ :root{--rail:162px}:root:lang(en){--rail:172px}nav a{font-size:20px;line-height:46px}.rail{padding:0 3px}:lang(en) #day button i{font-size:14px}
+ .lead{width:88vw;font-size:15px;line-height:1.6}.lead h2{font-size:min(5.4vh,40px)}
+}
+/* upright closing picture: the line sits in the night sky, the land below carries the index */
+@media(max-aspect-ratio:4/5){footer{padding-top:84px}footer h2{font-size:clamp(32px,9.2vw,84px);line-height:1.36}:lang(en) footer h2{font-size:clamp(30px,8.2vw,72px)}:lang(en) footer h2 span{max-width:7.2em}footer::before{inset:0 0 50%;background:radial-gradient(77% 53% at 22% 32%,#101c3e99,#101c3e00)}footer::after{inset:56% 0 0}}
+/* the upright picture has its sky where the title sits, so the title turns to ink */
+@media(max-aspect-ratio:4/5){
+ .hero::after{inset:38% 0 0;background:linear-gradient(#14222f00,#14222fd9 70%)}
+ .title{top:80px;color:var(--ink)}.sub{align-self:flex-start;letter-spacing:.12em}
+ .title h1{font-size:min(8vh,72px);font-weight:400}
+ :lang(en) .hero::after{inset:42% 0 0;background:linear-gradient(#14222f00,#14222fd9 34%)}
+ :lang(en) header[data-tone=hero] .logo{font-size:15px;padding:18px 12px 14px}
+ :lang(en) .title{gap:10px;top:184px;bottom:auto;left:var(--gut)}:lang(en) .title h1{font-size:clamp(46px,9vw,84px)}
+}
+@media(max-aspect-ratio:4/5) and (max-height:700px){
+ :lang(zh) .hero::after{inset:36% 0 0;background:linear-gradient(#14222f00,#14222fd9 48%)}
+ .title{top:64px}.title h1{font-size:min(7vh,46px)}.foot{gap:12px;font-size:15px;line-height:1.6}.disc{width:84px;height:84px;font-size:14px}:lang(en) .disc span{font-size:14px}
+ :lang(en) .title{top:74px;left:calc(var(--gut) + 56px);gap:8px}:lang(en) .title h1{font-size:38px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="r" viewBox="0 0 30 14"><path d="M0 7h28M22 1l6 6-6 6"/></symbol><symbol id="o" viewBox="0 0 18 18"><path d="M3 15 15 3M5 3h10v10"/></symbol><symbol id="c" viewBox="0 0 16 16"><path d="M1 1l14 14M15 1 1 15"/></symbol></svg>
+
+<header id="top" data-tone="hero">
+  <a class="logo" href="#home" data-en="Yangtze Together">一江共生</a>
+  <nav id="nav">
+    <a href="#about" data-en="Our Story">我们的故事</a>
+    <a href="#communities" data-en="Discover the Yangtze">探索长江</a>
+    <a href="#voices" data-en="Global Voices">全球声音</a>
+    <a href="#action" data-en="Take Action">公益行动</a>
+    <a href="#needs" data-en="River Communities">江河社区</a>
+    <a href="#global" data-en="Rivers of the World">世界江河</a>
+    <a href="#impact" data-en="Our Impact">社会影响力</a>
+    <a href="#volunteer" data-en="Volunteer">成为志愿者</a>
+  </nav>
+  <button id="lang" lang="en" aria-label="Switch to English">EN</button>
+  <button id="menu" aria-expanded="false" aria-controls="nav" data-en="Menu">菜单</button>
+</header>
+
+<main>
+<div class="page" id="p-home">
+<section class="hero" id="home" data-t="hero">
+  <picture><source media="(max-aspect-ratio:4/5)" srcset="a/tall.webp"><img src="a/hero.webp" alt="" fetchpriority="high"></picture>
+  <canvas aria-hidden="true"></canvas>
+  <div class="title">
+    <h1 class="v" data-en="It Starts with the Yangtze">从长江出发</h1>
+    <p class="sub v" data-en="2026, a decade of Yangtze conservation">2026 · 长江大保护十周年倡议</p>
+  </div>
+  <div class="foot">
+    <div class="say">
+      <p data-en="A youth-led initiative connecting people across cultures to protect nature, celebrate living heritage and work with river communities for a shared future.">由青少年发起，连接不同文化背景的人，从沿江社区出发，守护自然生态、传承江河文化，共创可持续的未来。</p>
+      <a class="btn" href="#voices"><span data-en="Discover global voices">探索全球声音</span><svg aria-hidden="true"><use href="#r"/></svg></a>
+    </div>
+    <a class="disc" href="#volunteer"><span data-en="Become a volunteer">成为​志愿者</span></a>
+    <div class="cap">
+      <p class="fine" lang="en">Computer-rendered landscape. Not a photograph or a survey map.</p>
+      <button id="pause">暂停动态</button>
+    </div>
+  </div>
+</section>
+
+<section id="communities" data-t="day">
+  <div class="stick">
+    <div id="roll" tabindex="0" role="region" aria-label="长江区域长卷">
+      <div class="lead">
+        <h2 class="v" data-en="One river, many communities">一条长江︐​连接无数社区</h2>
+        <p><span data-en="Explore nature and culture from source to sea. Each confirmed partner community will have a dedicated profile.">从源头到入海口，探索流域的自然与文化；每个正式合作社区将拥有独立档案。</span><br><b data-en="Phase 1: Western Sichuan research">首期：川西社区调研筹备</b></p>
+      </div>
+      <div class="paint" id="paint">
+        <img style="--i:0" src="a/s0.webp" alt="" draggable="false"><img style="--i:1" src="a/s1.webp" alt="" draggable="false"><img style="--i:2" src="a/s2.webp" alt="" draggable="false"><img style="--i:3" src="a/s3.webp" alt="" draggable="false"><img style="--i:4" src="a/s4.webp" alt="" draggable="false">
+        <svg class="birds" viewBox="0 0 280 120" aria-hidden="true"><g id="flock"></g></svg>
+        <svg class="boat" viewBox="0 0 120 64" aria-hidden="true"><g fill="#060d18"><path d="M2 22c18 10 34 12 58 12s42-4 58-16c-8 18-20 24-30 24H36C20 42 8 36 2 22z"/><path d="M36 34c0-18 8-24 22-24s22 6 22 24z"/><path d="M98 30V10M98 12l16 34" stroke="#060d18" stroke-width="1.6"/><circle cx="98" cy="8" r="3.4"/><path d="M94 12h8l2 18H92z"/></g><circle cx="33" cy="24" r="8" fill="#ffb36b" opacity=".28"/><circle cx="33" cy="24" r="2.6" fill="#ffd9a3"/><path d="M14 47h88M24 52h66M36 57h40" stroke="#060d18" stroke-width="2" opacity=".5"/><path d="M28 48h10M30 54h6" stroke="#ffc48a" stroke-width="1.6" opacity=".7"/></svg>
+      </div>
+    </div>
+    <div class="rail">
+      <button id="prev" aria-label="上一江段"><svg aria-hidden="true" style="transform:scaleX(-1)"><use href="#r"/></svg></button>
+      <div id="day"></div>
+      <button id="next" aria-label="下一江段"><svg aria-hidden="true"><use href="#r"/></svg></button>
+      <a class="skip" href="#hear"><span data-en="Skip ahead">跳过长卷</span><svg viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0v16M1 10l6 6 6-6"/></svg></a>
+      <p class="fine" lang="en">Schematic, not a survey map or partner locations. Partner profiles, needs and results are published only with consent and verification.</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="sec hear" id="hear" data-t="solid">
+  <div>
+    <h2 data-en="The Yangtze Through Global Eyes">世界眼中的长江</h2>
+    <p class="big" style="margin-top:24px" data-en="One river connects many languages, cultures and lives. We invite people from China and around the world who live, work, study or travel in the Yangtze basin to share their own stories of rivers, nature, culture and conservation.">一条江，连接不同的语言、文化与人生。我们希望邀请生活、工作、学习或旅行在长江流域的中外人士，以亲身经历分享江河、自然、文化与保护的故事。</p>
+    <div class="go"><a class="btn" href="#voices"><span data-en="Explore the interview series">探索访谈计划</span><svg aria-hidden="true"><use href="#r"/></svg></a><a class="btn" href="#volunteer"><span data-en="Help tell river stories">参与故事创作</span><svg aria-hidden="true"><use href="#r"/></svg></a></div>
+    <p class="fine" lang="en">100 Voices for the Yangtze. First interviews in preparation, none published yet.</p>
+  </div>
+  <svg class="strings" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"></svg>
+</section>
+
+<section class="sec silk" id="topics" data-t="solid">
+  <div class="head">
+    <h2 data-en="Everyone can help protect the Yangtze">每个人，​都可以成为​长江守护者</h2>
+    <div><p data-en="Start with one small action. Young people, families, schools and the wider public are invited to care for the Yangtze, its nature, culture and communities.">从身边的一件小事开始。我们邀请青少年、家庭、学校和热心公众一起关注长江的自然、文化与社区。</p>
+    <div class="go" style="margin-top:20px"><a class="btn" href="#volunteer"><span data-en="Become a volunteer">成为志愿者</span><svg aria-hidden="true"><use href="#r"/></svg></a></div></div>
+  </div>
+  <ul class="leaves"></ul>
+  <p class="fine" lang="en">Proposed volunteering themes. Specific activities will be published once organisers, dates, locations and safety arrangements are confirmed.</p>
+</section>
+
+<section class="sec" id="start" data-t="solid">
+  <div class="duo">
+    <div>
+      <h2 data-en="From western Sichuan, with communities at the centre.">从川西出发，让保护回到社区。</h2>
+      <p class="big" style="margin-top:24px" data-en="Envisioned as an initiative of four young people who explored western Sichuan, Yangtze Together invites peers to listen to communities and co-create practical projects in conservation, living heritage and sustainable livelihoods.">我们希望由参加川西自然探索活动的四位青少年共同发起，邀请更多同龄人倾听沿江社区的真实需求，以自然生态保护、文化传承和社区可持续发展为方向，共同完成一件有用的事。</p>
+    </div>
+    <div><h3 data-en="Community needs. Youth-led solutions.">让社区提出问题，让青少年共创答案。</h3>
+    <div class="go" style="margin-top:20px"><a class="btn" href="#needs"><span data-en="Explore community needs">探索社区需求</span><svg aria-hidden="true"><use href="#r"/></svg></a><a class="btn" href="#about"><span data-en="Our Story">我们的故事</span><svg aria-hidden="true"><use href="#r"/></svg></a></div></div>
+  </div>
+</section>
+</div>
+
+<div class="page" id="p-about" hidden>
+<section class="band" style="--c:8" id="about" data-t="ink"><img src="a/p_about.webp" alt="" loading="lazy"><h1 class="v" tabindex="-1" data-en="From western Sichuan, with communities at the centre.">从川西出发，​让保护回到社区。</h1></section>
+<section class="sec" data-t="solid">
+  <div class="duo">
+    <div><p class="big" data-en="Envisioned as an initiative of four young people who explored western Sichuan, Yangtze Together invites peers to listen to communities and co-create practical projects in conservation, living heritage and sustainable livelihoods.">我们希望由参加川西自然探索活动的四位青少年共同发起，邀请更多同龄人倾听沿江社区的真实需求，以自然生态保护、文化传承和社区可持续发展为方向，共同完成一件有用的事。</p>
+    <p class="fine" lang="en">In development. Starting with one community and growing through river partnerships.</p></div>
+    <div><h3 data-en="Community needs. Youth-led solutions.">让社区提出问题，让青少年共创答案。</h3>
+    <div class="go" style="margin-top:20px"><a class="btn" href="#needs"><span data-en="Explore community needs">探索社区需求</span><svg aria-hidden="true"><use href="#r"/></svg></a></div></div>
+  </div>
+</section>
+<section class="sec silk" id="stories" data-t="solid">
+  <div class="head">
+    <h2 data-en="River stories, told by the people who live there">长江的故事，​由生活在这里的人​讲述</h2>
+    <p data-en="The website preserves stories and knowledge; WeChat Channels connects more youth.">网站沉淀故事与知识，视频号连接更多青少年。</p>
+  </div>
+  <div class="tale">
+    <article><img src="a/s1.webp" alt="" loading="lazy">
+      <h3 data-en="From western Sichuan: why protect the Yangtze?">从川西出发：为什么我们要守护长江？</h3>
+      <p data-en="To be written jointly by the founding team and published with consent.">计划由创始团队共同撰写并经授权发布。</p>
+      <button class="more" data-story><span data-en="About this story series">查看栏目说明</span><svg aria-hidden="true"><use href="#r"/></svg></button></article>
+    <article>
+      <h3 data-en="Community stories and field notes">社区故事与行动手记</h3>
+      <p data-en="Planned interviews, co-creation, observations and project feedback.">计划记录社区访谈、青年共创、自然观察和成果反馈。</p>
+      <button class="more" data-story><span data-en="Explore content plan">了解内容计划</span><svg aria-hidden="true"><use href="#r"/></svg></button></article>
+  </div>
+  <div class="go"><a class="btn" href="#voices"><span data-en="Global Voices: 100 Voices for the Yangtze">全球声音：长江百人访谈</span><svg aria-hidden="true"><use href="#r"/></svg></a></div>
+  <p class="fine" lang="en">Both series are planned. Only authorised real materials will be published. The WeChat Channels account has not been created, so there is no QR code yet.</p>
+</section>
+</div>
+
+<div class="page" id="p-voices" hidden>
+<section class="band" id="voices" data-t="ink"><img src="a/p_voices.webp" alt="" loading="lazy"><h1 class="v" tabindex="-1" data-en="The Yangtze Through Global Eyes">世界眼中的长江</h1></section>
+<section class="sec" data-t="solid">
+  <p class="big" data-en="A long-term bilingual interview series led by young people. We listen to residents, international voices, travellers and specialists to explore how different cultures understand and care for rivers.">由青少年发起的长期双语访谈计划。我们倾听长江流域的居民、国际人士、旅行者与专业人士的亲身经历，探索不同文化如何理解和守护江河。</p>
+</section>
+<section class="sec hear" data-t="solid">
+  <div>
+    <h2 data-en="My Message to the Yangtze">我想对长江说</h2>
+    <p style="margin-top:18px;max-width:34em" data-en="Each conversation closes with a message to the Yangtze. With consent, interviews will be shared through short videos, bilingual subtitles and written stories.">每次访谈以一条留给长江的寄语结束。经受访者授权后，将以短视频、中英文字幕和文字故事的方式分享。</p>
+    <p class="fine" lang="en">First interviews in preparation; no interviews have been published yet.</p>
+  </div>
+  <svg class="strings" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"></svg>
+</section>
+<section class="sec silk five" data-t="solid">
+  <h2 data-en="Five questions we ask">五个共同的问题</h2>
+  <ol><li data-en="What is your personal connection to the Yangtze River?">你与长江有什么样的个人联系？</li><li data-en="What has stayed with you about the Yangtze and its communities?">长江及沿岸社区给你留下了什么印象？</li><li data-en="What environmental challenges have you observed?">你观察到了哪些环境挑战？</li><li data-en="What can the Yangtze and other rivers learn from each other?">长江与其他河流可以相互借鉴什么？</li><li data-en="What can young people do today to protect rivers for future generations?">今天的青少年能为下一代做些什么？</li></ol>
+</section>
+<section class="sec" data-t="solid">
+  <div class="head"><h2 data-en="Whose voices do we want to hear?">我们想听见​谁的声音？</h2></div>
+  <ul class="defs"><li><h3 data-en="International residents">在长江流域生活的外国居民</h3><p data-en="Hear how residents of different cultural backgrounds in cities such as Shanghai, Chengdu and Chongqing understand rivers and urban life.">从上海、成都、重庆等城市出发，倾听不同文化背景的居民如何理解江河与城市生活。</p></li><li><h3 data-en="International travellers and local communities">国际旅行者与本地社区</h3><p data-en="Explore travel, local heritage and responsible tourism, with communities speaking for themselves.">记录旅行体验、地方文化及负责任的旅行方式，让社区自己的声音成为故事的一部分。</p></li><li><h3 data-en="Scientists, artists and designers">科学家、艺术家与设计师</h3><p data-en="Explore biodiversity, environmental science and creative reuse across cultures.">探讨生物多样性、环境科学与创意再生，分享不同地区的经验和方法。</p></li><li><h3 data-en="Young people around the world">世界各地的青少年</h3><p data-en="Share stories of home rivers and collaborate on observations, heritage and environmental creativity.">分享家乡的河流故事，共同开展自然观察、文化记录或环保创意。</p></li></ul>
+</section>
+<section class="sec" data-t="solid">
+  <div class="duo">
+    <div><h2 data-en="Help tell authentic river stories">一起讲述​真实的江河故事</h2>
+    <p style="margin-top:18px;max-width:38em" data-en="We welcome volunteers interested in interviewing, translation, photography, editing and fact-checking. An adult coordinator will arrange interviews; participants choose their language, publication scope and whether to withdraw.">欢迎有兴趣参与采访、翻译、摄影、剪辑或资料核实的志愿者。访谈由成年协调人安排；尊重受访者的语言选择、公开范围和撤回意愿。</p></div>
+    <div class="go" style="margin:0"><a class="btn" href="#roles"><span data-en="Explore volunteer roles">了解志愿者角色</span><svg aria-hidden="true"><use href="#r"/></svg></a><a class="btn" href="#global"><span data-en="Explore rivers of the world">探索世界江河</span><svg aria-hidden="true"><use href="#r"/></svg></a></div>
+  </div>
+</section>
+</div>
+
+<div class="page" id="p-action" hidden>
+<section class="band" id="action" data-t="ink"><img src="a/p_action.webp" alt="" loading="lazy"><h1 class="v" tabindex="-1" data-en="Every action should make a difference">每一次行动，​都有真实的回响</h1></section>
+<section class="sec" data-t="solid">
+  <p class="big" data-en="Success means useful outcomes recognised by communities, not the number of activities.">以社区共同认可的成果为终点，而不是活动数量。</p>
+  <div class="go"><a class="btn" href="#join"><span data-en="Form a team">组建行动小组</span><svg aria-hidden="true"><use href="#r"/></svg></a><a class="btn" href="#topics"><span data-en="Explore all action themes">浏览全部公益行动主题</span><svg aria-hidden="true"><use href="#r"/></svg></a><a class="btn" href="#areas"><span data-en="Explore our action areas">了解四大行动领域</span><svg aria-hidden="true"><use href="#r"/></svg></a></div>
+</section>
+<section class="sec" data-t="solid">
+  <ul class="rows" id="projects"></ul>
+  <ol class="flow" style="--n:5"><svg viewBox="0 0 500 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 28.5Q50 0.5 100 28.5Q150 56.5 200 28.5Q250 0.5 300 28.5Q350 56.5 400 28.5Q450 0.5 500 28.5"/></svg><li data-en="Community needs">社区提需</li><li data-en="Adult verification">成年审核</li><li data-en="Co-create">团队共创</li><li data-en="Deliver and validate">交付验收</li><li data-en="Follow up">回访评估</li></ol>
+</section>
+<section class="sec silk" id="areas" data-t="solid">
+  <div class="head"><h2 data-en="People and nature, growing together">人与自然，共同成长</h2></div>
+  <ul class="four" id="areacards"></ul>
+</section>
+<section class="sec" id="join" data-t="solid">
+  <div class="head"><h2 data-en="Use your skills to make a difference for one community">用你的特长，​为一个社区​做一件事</h2>
+  <p data-en="We welcome young people, communities, schools and experts. A parent or adult coordinator assists all youth contacts.">我们欢迎青少年、社区、学校和专业伙伴共同参与。未成年人由监护人或成年负责人协助联系。</p></div>
+  <div class="who" id="who"></div>
+</section>
+</div>
+
+<div class="page" id="p-waste" hidden>
+<section class="band" style="--c:9" id="waste" data-t="ink"><img src="a/p_waste.webp" alt="" loading="lazy"><h1 class="v" tabindex="-1" data-en="Give waste new life. Keep the Yangtze thriving.">让废弃物重获新生，​让长江生生不息。</h1></section>
+<section class="sec" data-t="solid">
+  <p class="big" data-en="Creative reuse is one of Yangtze Together’s public-interest themes. Through redesign, reuse and interactive learning, we invite residents, visitors and young people to rediscover the value of waste and take part in river conservation.">废弃物再生是一江共生的公益行动主题之一。我们希望通过创意再设计、再利用和互动教育，邀请居民、游客及青少年重新认识废弃物的价值，参与长江生态保护。</p>
+</section>
+<section class="sec" data-t="solid">
+  <div class="head"><h2 data-en="Waste Reimagined · Shuibobo">废弃物再生 · 水波波</h2></div>
+  <ul class="defs three"><li><h3 data-en="Observe and discover">观察与发现</h3><p data-en="Explore the origins, sorting and reuse potential of everyday waste.">认识身边废弃物的来源、分类和再利用可能性。</p></li><li><h3 data-en="Design and co-create">创意与共创</h3><p data-en="Exchange ideas with residents, designers and recyclers and explore safe, useful designs with expert guidance.">与居民、设计师及回收从业者交流，在专业指导下探索安全、实用的再生设计。</p></li><li><h3 data-en="Share and act">分享与行动</h3><p data-en="Through creative work, community education and daily waste reduction, help others discover new value.">通过作品、社区教育和日常减量行动，让更多人发现废弃物的新价值。</p></li></ul>
+  <div class="go"><a class="btn" href="#volunteer"><span data-en="Become a volunteer">成为志愿者</span><svg aria-hidden="true"><use href="#r"/></svg></a><a class="btn" href="#topics"><span data-en="Explore other themes">探索其他行动主题</span><svg aria-hidden="true"><use href="#r"/></svg></a></div>
+  <p class="fine" lang="en">Creative works, public experiences and collaboration details will be published once confirmed.</p>
+</section>
+</div>
+
+<div class="page" id="p-needs" hidden>
+<section class="band" style="--c:8" id="needs" data-t="ink"><img src="a/p_needs.webp" alt="" loading="lazy"><h1 class="v" tabindex="-1" data-en="Community needs. Youth solutions.">让社区提出问题，​让青少年行动</h1></section>
+<section class="sec" data-t="solid">
+  <p class="big" data-en="Find tasks aligned with your skills. Local partners and adult coordinators will verify every real request.">按兴趣和技能寻找可以贡献的任务。正式需求将由在地伙伴与成年协调人共同核实。</p>
+  <div class="go"><button class="btn" data-form="community"><span data-en="Submit a need">发布合作需求</span><svg aria-hidden="true"><use href="#r"/></svg></button></div>
+</section>
+<section class="sec" id="tasks" data-t="solid">
+  <div class="tabs" id="filters" role="group" aria-label="按领域筛选"></div>
+  <ul class="rows" id="needlist" aria-live="polite"></ul>
+  <p class="fine" lang="en">All entries are unverified examples, not actual requests or open recruitment.</p>
+</section>
+</div>
+
+<div class="page" id="p-global" hidden>
+<section class="band" id="global" data-t="white"><img src="a/p_global.webp" alt="" loading="lazy"><h1 class="v" tabindex="-1" data-en="From the Yangtze to the rivers of the world">从长江，​走向世界的江河</h1></section>
+<section class="sec" data-t="solid">
+  <p class="big" data-en="Starting with the Yangtze, explore ecology, culture and conservation across the world’s river basins. We hope to connect young people and communities through bilingual stories, shared observations and creative action.">从长江出发，了解世界不同流域的生态、文化与保护经验。我们希望通过双语故事、共同观察和创意实践，连接不同国家的青少年与社区。</p>
+  <p class="fine" lang="en">A vision. No partnerships have been confirmed.</p>
+</section>
+<section class="sec dark" data-t="white">
+  <div class="head" style="margin-bottom:0">
+    <h2 data-en="One shared observation, different rivers">同一份观察，不同的河流</h2>
+    <div><p data-en="We plan to invite young people in different countries to choose a safe, accessible stretch of river and use a common observation method with expert guidance, comparing litter, nature observations and community stories. The Thames, Danube and Rhine are potential exchange themes, not established partnerships.">我们计划邀请不同国家的青少年选择身边安全、可到达的河段，在导师指导下采用共同的记录方法，比较河岸垃圾、自然观察和社区故事。泰晤士河、多瑙河、莱茵河等是未来可探索的交流方向，并非已建立的合作。</p>
+    <div class="go" style="margin-top:20px"><a class="btn" href="#volunteer"><span data-en="Explore international volunteering">参与国际志愿行动</span><svg aria-hidden="true"><use href="#r"/></svg></a></div></div>
+  </div>
+  <div class="meet" id="meet"></div>
+  <p class="fine" lang="en">Potential exchanges. Illustrative, not an existing network.</p>
+</section>
+<section class="sec" data-t="solid">
+  <ul class="rows" id="orgs"></ul>
+  <ol class="flow" style="--n:4"><svg viewBox="0 0 400 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 28.5Q50 0.5 100 28.5Q150 56.5 200 28.5Q250 0.5 300 28.5Q350 56.5 400 28.5"/></svg><li data-en="Partner dialogue">国际伙伴交流</li><li data-en="Sister river schools">江河学校结对</li><li data-en="Joint observation and stories">联合观察与故事</li><li data-en="World Rivers Day action">世界河流日行动</li></ol>
+  <div class="go" style="margin-top:56px"><button class="btn" data-form="global"><span data-en="Explore potential collaboration">了解国际交流意向</span><svg aria-hidden="true"><use href="#r"/></svg></button><a class="btn" href="https://worldriversday.com/" target="_blank" rel="noopener noreferrer"><span data-en="Explore World Rivers Day">了解世界河流日</span><svg viewBox="0 0 18 18" aria-hidden="true" style="height:15px"><use href="#o"/></svg></a></div>
+  <p class="fine" lang="en">Organisations shown are outreach prospects, linked to their official websites. No endorsement, affiliation or membership is implied, and no logos are used.</p>
+</section>
+</div>
+
+<div class="page" id="p-impact" hidden>
+<section class="band" id="impact" data-t="ink"><img src="a/p_impact.webp" alt="" loading="lazy"><h1 class="v" tabindex="-1" data-en="Impact, verified by communities">真正的价值，​由社区来检验</h1></section>
+<section class="sec" data-t="solid">
+  <p class="big" data-en="Year-one aim: validate a one-community partnership model. These are indicators, not achievements.">首年目标：验证一个社区伙伴模式。以下是将持续公开的指标，而非已取得的成绩。</p>
+</section>
+<section class="sec" data-t="solid">
+  <ul class="gauges"><li><h3 class="v" data-en="Partner communities">合作社区</h3><b aria-hidden="true">—</b><p class="fine" lang="en">Pending verification</p></li><li><h3 class="v" data-en="Youth participants">参与青少年</h3><b aria-hidden="true">—</b><p class="fine" lang="en">Pending verification</p></li><li><h3 class="v" data-en="Completed projects">完成公益项目</h3><b aria-hidden="true">—</b><p class="fine" lang="en">Pending verification</p></li><li><h3 class="v" data-en="Heritage records">生态文化档案</h3><b aria-hidden="true">—</b><p class="fine" lang="en">Pending verification</p></li><li><h3 class="v" data-en="Community benefits">社区实际收益</h3><b aria-hidden="true">—</b><p class="fine" lang="en">Pending verification</p></li></ul>
+  <p style="margin-top:40px;max-width:44em" data-en="Track volunteer hours, use of deliverables, community feedback and verified benefits; publish an annual report after verification.">同时记录公益服务时长、成果实际使用情况、社区反馈和实际收益；经核实后再发布年度报告。</p>
+  <p class="fine" lang="en">In planning. No verified results yet.</p>
+</section>
+</div>
+
+<div class="page" id="p-volunteer" hidden>
+<section class="band" id="volunteer" data-t="ink"><img src="a/p_volunteer.webp" alt="" loading="lazy"><h1 class="v" tabindex="-1" data-en="Become a Yangtze volunteer">成为长江守护者</h1></section>
+<section class="sec" data-t="solid">
+  <p class="big" data-en="Wherever you live, start with your local river, school or community. We want to connect people who are ready to take meaningful action for the Yangtze.">无论你住在哪里，都可以从身边的河流、学校和社区开始。我们希望连接更多愿意为长江做一件实事的人。</p>
+</section>
+<section class="sec" data-t="solid">
+  <ul class="defs">
+    <li><h3 data-en="Join the Yangtze Together volunteer network">加入一江共生志愿者网络</h3>
+      <p data-en="Volunteer enrolment and activity registration are in development. When open, participants can select their region, interests and availability, and an adult coordinator will help match activities.">志愿者登记及活动报名系统筹备中。正式开放后，可选择所在地区、兴趣方向和参与时间，并由成年协调人对接适合的活动。</p>
+      <div class="go" style="margin-top:20px"><a class="btn" href="#themes"><span data-en="Browse volunteering themes">浏览志愿行动主题</span><svg aria-hidden="true"><use href="#r"/></svg></a></div>
+      <p class="fine" lang="en">We are not currently accepting personal information or registrations.</p></li>
+    <li><h3 data-en="Take part from anywhere">无论身在何处，都能参与</h3>
+      <p data-en="Volunteers in the Yangtze basin can join safe observation and community projects; volunteers overseas can contribute translation, interviews, design, research or stories of their home rivers.">居住在长江流域的志愿者可以在安全的活动中开展观察与社区共创；海外志愿者也可以贡献翻译、采访、设计、研究，或记录自己家乡的河流。</p>
+      <div class="go" style="margin-top:20px"><a class="btn" href="#voices"><span data-en="Explore Global Voices">了解全球声音</span><svg aria-hidden="true"><use href="#r"/></svg></a><a class="btn" href="#global"><span data-en="Explore river exchanges">了解跨流域交流</span><svg aria-hidden="true"><use href="#r"/></svg></a></div></li>
+  </ul>
+</section>
+<section class="sec" id="roles" data-t="solid">
+  <div class="head"><h2 data-en="Find your volunteer role">找到适合你的​志愿者角色</h2></div>
+  <ul class="defs three"><li><h3 data-en="River Explorers">江河探索者</h3><p data-en="Observe common species and river environments close to home.">从身边的河流开始，记录常见动植物与生态现象。</p></li><li><h3 data-en="River Storytellers">江河讲述者</h3><p data-en="Interview, photograph, edit videos and document community stories.">采访、摄影、视频剪辑与社区故事记录。</p></li><li><h3 data-en="Eco Innovators">生态创新者</h3><p data-en="Explore safe creative reuse and environmental design.">参与安全的废弃物再设计和环保创意。</p></li><li><h3 data-en="Citizen Scientists">公民科学志愿者</h3><p data-en="Collect verifiable observations using a shared method and expert guidance.">在导师指导下，使用统一方法记录可验证的观察数据。</p></li><li><h3 data-en="Global Ambassadors">国际传播伙伴</h3><p data-en="Help with bilingual communication, cultural exchange and storytelling.">双语翻译、跨文化交流及国际故事传播。</p></li><li><h3 data-en="Community Partners">社区行动伙伴</h3><p data-en="Co-create useful actions with river communities.">与沿江社区共同设计有实际价值的行动。</p></li></ul>
+</section>
+<section class="sec dark safe" data-t="white">
+  <h2 data-en="Safety, respect and integrity">安全、尊重、真实</h2>
+  <p class="big" data-en="Minors participate with guardian consent and adult coordination. Never enter unsafe waters or handle unknown or hazardous waste. Respect communities, cultural knowledge and image consent.">未成年人由监护人同意并通过成年人协调参加活动；不自行进入危险水域，不接触不明或有害废弃物。尊重社区居民、文化知识和影像授权。</p>
+</section>
+<section class="sec" id="themes" data-t="solid">
+  <div class="head"><h2 data-en="Where to begin?">从哪里开始？</h2></div>
+  <ul class="leaves"></ul>
+</section>
+</div>
+
+<section class="res silk" id="res" data-t="solid">
+  <div>
+    <h3 data-en="Global river conservation resources">全球江河保护资源</h3>
+    <p data-en="Explore conservation work across other watersheds.">了解其他流域的保护行动与公益实践。</p>
+    <p class="fine" lang="en">Reference organisations, not confirmed partners.</p>
+  </div>
+  <div>
+    <a href="https://www.riverfoundation.org.au/" target="_blank" rel="noopener noreferrer"><span data-en="International River Foundation">国际河流基金会</span><i lang="en">International River Foundation</i><svg aria-hidden="true"><use href="#o"/></svg></a>
+    <a href="https://theriverstrust.org/" target="_blank" rel="noopener noreferrer"><span data-en="The Rivers Trust">河流信托</span><i lang="en">The Rivers Trust</i><svg aria-hidden="true"><use href="#o"/></svg></a>
+    <a href="https://www.ern.org/ern-en/" target="_blank" rel="noopener noreferrer"><span data-en="European Rivers Network">欧洲河流网络</span><i lang="en">European Rivers Network</i><svg aria-hidden="true"><use href="#o"/></svg></a>
+    <a href="https://www.riostorivers.org/" target="_blank" rel="noopener noreferrer"><span data-en="Ríos to Rivers">江河互通</span><i lang="en">Ríos to Rivers</i><svg aria-hidden="true"><use href="#o"/></svg></a>
+  </div>
+</section>
+</main>
+
+<footer id="end" data-t="white">
+  <picture><source media="(max-aspect-ratio:4/5)" srcset="a/endt.webp"><img src="a/end.webp" alt="" loading="lazy"></picture>
+  <canvas aria-hidden="true"></canvas>
+  <h2><span data-en="Rivers know no borders.">江河无国界，</span><span data-en="Neither should our care.">守护无边界。</span></h2>
+  <div>
+    <div class="idx" id="idx"></div>
+    <p class="fine" lang="en">Youth Yangtze community partnership, 2026. Child safeguarding. Community knowledge and image consent. Protection of sensitive ecological data.</p>
+    <p class="fine" lang="en">Volunteer enrolment is in development. Demo forms do not collect or send personal data. No public fundraising. Name, visual mark and outreach prospects remain subject to team approval.</p>
+  </div>
+</footer>
+
+<dialog id="prof" aria-labelledby="pn">
+  <button class="x" aria-label="关闭"><svg aria-hidden="true"><use href="#c"/></svg></button>
+  <div>
+  <h3 id="pn"></h3><p class="fine" id="pf" lang="en"></p><div id="pd"></div>
+  <button class="btn" id="want"></button>
+  </div>
+</dialog>
+<dialog id="ask" aria-labelledby="fn">
+  <button class="x" aria-label="关闭"><svg aria-hidden="true"><use href="#c"/></svg></button>
+  <div>
+  <h3 id="fn"></h3>
+  <p class="fine" lang="en">Form preview, no submission. An adult should complete the eventual form. Do not enter personal or child information.</p>
+  <form id="form">
+    <label><span data-en="Area of interest">合作方向</span>
+      <select id="area" required><option value="" data-en="Select one">请选择</option><option value="1" data-en="Nature">自然</option><option value="2" data-en="Culture">文化</option><option value="3" data-en="Livelihood">生计</option><option value="4" data-en="Connection">连接</option><option value="5" data-en="International river exchange">国际流域交流</option></select></label>
+    <label><span data-en="Need or idea (sample text only, no personal information)">需求或建议（示例内容，不填个人资料）</span><textarea id="idea" rows="3" required></textarea></label>
+    <label class="ck"><input id="ok" type="checkbox" required><span data-en="I understand this is a prototype and no information will be sent.">我了解这是非正式原型，表单不会发送信息。</span></label>
+    <button class="btn" data-en="Preview submission">预览提交效果</button>
+  </form>
+  </div>
+</dialog>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,small=matchMedia('(max-width:760px)');
+let en=false,cur=0,paused=calm;
+
+// a / m: where the station starts in the painting, desktop / phone. tone: header colour over it.
+const S=[
+ {n:['长江源','Yangtze headwaters'],r:['长江源','Source'],d:['破晓','Dawn'],t:['高原草地、牧民传统生态知识、人兽共存。','Highland grasslands, traditional ecological knowledge and coexistence with wildlife.'],a:.0,m:.06,ink:'#14222f',mist:'#dfe3eecc',m2:'#e4e8f0d9',orb:[247,179,145]},
+ {n:['川西','Western Sichuan'],r:['川西 / 上游','Sichuan'],d:['清晨','Morning'],first:1,t:['长江上游。首期拟通过在地伙伴联系曾到访或了解的社区，开展需求访谈，确定一个共同认可的试点。','The upper basin. Proposed first phase: contact communities through local partners, listen to needs and agree on one pilot.'],a:1.04,m:1.42,ink:'#14222f',mist:'#e6ebe6d9',m2:'#eef0e6e0',orb:[255,208,112]},
+ {n:['三峡与库区','Three Gorges and reservoir area'],r:['三峡','Gorges'],d:['烟雨','Mist'],t:['水环境、地方文化与社区发展是可调研方向。','Water environments, local heritage and community development are potential research themes.'],a:2.05,m:2.3,ink:'#14222f',mist:'#e4ebe8e6',m2:'#e6edeae0',orb:[233,240,238]},
+ {n:['中游湿地','Middle-basin wetlands'],r:['中游湿地','Wetlands'],d:['落日','Sunset'],t:['候鸟与湿地生态、渔业文化和自然教育。','Migratory birds, wetland ecology, fishing heritage and nature education.'],a:3.0,m:3.32,ink:'#14222f',mist:'#ffe2cbb3',m2:'#ffe6d3e0',orb:[255,146,84]},
+ {n:['长江口','Yangtze estuary'],r:['长江口','Estuary'],d:['月夜','Moon'],t:['河口湿地、海岸垃圾与城市生物多样性。','Estuarine wetlands, coastal waste and urban biodiversity.'],a:3.98,m:4.39,ink:'#fff',mist:'#14233acc',m2:'#0f1d30e0',orb:[250,244,222]}];
+const TONE=['ink','ink','ink','white','white'],STAT=['Future exploration','Proposed pilot research'];
+const AREAS=[
+ ['nature','自然','Nature','生物多样性、环境监测、自然教育','Biodiversity, monitoring and nature education','a/a_nature.webp','#14222f'],
+ ['culture','文化','Culture','非遗、口述历史、传统生态知识','Living heritage, oral histories and ecological knowledge','a/a_culture.webp','#14222f'],
+ ['livelihood','生计','Livelihood','生态友好产品、可持续社区发展','Eco-friendly products and sustainable livelihoods','a/a_livelihood.webp','#14222f'],
+ ['connection','连接','Connection','城乡伙伴、跨区域与国际交流','Rural and urban partners, regional and international youth exchange','a/a_connection.webp','#fff']];
+const THEMES=[
+ ['江河净滩与减塑','River clean-ups and plastic reduction','在专业组织指导下，安全观察并分类记录岸边垃圾，倡导减少一次性用品。','Under qualified supervision, safely observe and record litter and promote reducing single-use products.'],
+ ['废弃物再生 · 水波波','Waste Reimagined · Shuibobo','重新认识废弃物的价值，通过创意设计、再利用与公众教育，探索更可持续的生活方式。','Rediscover the value of discarded materials through creative reuse and public education.','waste'],
+ ['生物多样性观察','Biodiversity observation','在导师指导下记录常见动植物，尊重野生动物与栖息地。','Observe common species with expert guidance and respect wildlife and habitats.'],
+ ['长江文化传承','Living heritage of the Yangtze','经当地居民授权，记录江河故事、传统生态知识与非遗文化。','Document river stories, traditional ecological knowledge and living heritage with local consent.'],
+ ['社区自然教育','Community nature education','与社区共创自然课堂、科普材料，让更多人认识人与江河的关系。','Co-create learning resources with communities to deepen understanding of rivers.'],
+ ['校园与公众倡导','School and public outreach','在学校和身边社区分享环保知识，发起可持续的日常行动。','Share conservation knowledge and promote sustainable everyday action in schools and communities.']];
+const NEEDS=[
+ ['nature','共创社区自然观察手册','Co-create a nature field guide','与当地讲解员和青少年共同记录常见植物，开发社区可使用的自然课堂材料。','Work with local guides and youth to document common plants and develop usable learning materials.','科学 / 插画 / 翻译','Science / Illustration / Translation','1 套经社区验收的手册','One community-approved guide'],
+ ['culture','记录传统生态知识与地方故事','Document local ecological knowledge','经居民授权开展口述史采访，整理可由社区管理的数字档案。','Interview residents with consent and create a community-managed digital archive.','采访 / 音乐 / 摄影','Interviews / Music / Photography','1 份授权档案及社区副本','One consented archive and community copy'],
+ ['livelihood','帮助生态友好产品讲好故事','Tell the story of eco-friendly products','开展同龄消费者调研、设计产品介绍；不由青少年承担销售责任。','Research consumer needs and develop product stories; youth do not manage sales.','调研 / 设计 / 传播','Research / Design / Communication','经社区认可的传播素材','Community-approved communication materials'],
+ ['nature','观察河流与旅游垃圾','Observe river and visitor litter','由专业人员制定安全观察方法，共同整理匿名数据及改进建议。','Use a safe expert-designed method to compile anonymous observations and suggestions.','环境科学 / 数据分析','Environmental science / Data analysis','1 份观察报告','One observation report'],
+ ['connection','城乡青少年结对共创','Connect rural and urban youth','以平等伙伴关系围绕一个社区问题开展共同研究和交流。','Work as equal partners to research a community-defined issue.','组织 / 沟通 / 双语','Organisation / Communication / Bilingual skills','1 项共同完成的学习成果','One jointly produced learning outcome']];
+const PROJECTS=[
+ ['nature','水波波 · 废弃物再生','Shuibobo · Waste Reimagined','创意再设计与再利用，邀请居民和游客认识废弃物价值。','Creative redesign and reuse to help residents and visitors rediscover the value of waste.'],
+ ['nature','长江自然课堂','Yangtze Nature Classroom','与居民共同开发自然教育手册及小规模试用课程。','Co-develop a nature guide and test a small-scale lesson with residents.'],
+ ['culture','长江文化记忆','Yangtze Living Heritage','建立由社区审核、管理及授权使用的地方知识档案。','Community-reviewed, managed and consented local knowledge archives.'],
+ ['livelihood','长江生态好物','Made by the Yangtze','帮助生态友好型生产者改善介绍及传播材料。','Improve communications for eco-friendly community producers.'],
+ ['nature','长江少年观察员','Yangtze Youth Observers','在导师指导下开展常见物种和垃圾观察。','Expert-guided species and litter observations.']];
+const ORGS=[
+ ['国际河流基金会','International River Foundation','青年河流领导力、流域交流。','Youth river leadership and basin exchanges.','Australia / Global','https://www.riverfoundation.org.au/'],
+ ['河流信托','The Rivers Trust','英国及爱尔兰：学校河流教育与公民科学。','School river education and citizen science.','UK and Ireland','https://theriverstrust.org/our-work/schools-and-youth-groups'],
+ ['欧洲河流网络','European Rivers Network','流域间知识交流与生态保护。','Cross-basin knowledge sharing and biodiversity.','Europe','https://www.ern.org/ern-en/'],
+ ['江河互通','Ríos to Rivers','美洲青少年：河流体验及文化交流。','Youth river experiences and cultural exchanges.','Americas','https://www.riostorivers.org/']];
+const ROLES=[['volunteer','志愿者','Volunteers','参与长江保护行动','Take part in river conservation'],['youth','青少年','Young people','成为行动伙伴','Join a project'],['community','沿江社区','Communities','提出真实需求','Share a need'],['school','学校','Schools','建立校园行动小组','Start a school team'],['expert','科研与公益机构','Experts and nonprofits','提供专业指导','Offer expertise'],['business','企业','Businesses','提供合规资源支持','Offer in-kind support'],['global','国际合作伙伴','International partnership']];
+const RIVERS=[['长江','Yangtze',50],['密西西比河','Mississippi',13],['泰晤士河','Thames',25],['莱茵河','Rhine',37],['多瑙河','Danube',61],['尼罗河','Nile',72],['亚马孙河','Amazon',83],['布里斯班河','Brisbane',94]];
+const L=a=>a[en?1:0],bi=a=>`data-zh="${a[0]}" data-en="${a[1]}"`;
+const roll=$('#roll'),paint=$('#paint'),day=$('#day'),sec=$('#communities'),head=$('#top'),nav=$('#nav'),menu=$('#menu');
+const pic=Object.assign(new Image(),{alt:''});$('#prof').prepend(pic);
+const ar='<svg aria-hidden="true"><use href="#r"/></svg>',tx=(t,a,b,x='')=>`<${t}${x} data-en="${b}">${a}</${t.split(' ')[0]}>`,fn=t=>`<p class="fine" lang="en">${t}</p>`;
+$$('.leaves').forEach(u=>u.innerHTML=THEMES.map(t=>`<li>${tx('h3 class="v"',t[0],t[1])}${tx('p',t[2],t[3])}<a class="more" href="#${t[4]||(u.closest('#p-home')?'volunteer':'join')}">${t[4]?tx('span','探索废弃物再生','Explore reuse'):tx('span','了解志愿参与','Volunteer')}${ar}</a></li>`).join(''));
+$('#projects').innerHTML=PROJECTS.map((p,i)=>`<li><div>${tx('h3',p[1],p[2])}${fn(i?'Proposed, unconfirmed':'Public action theme')}</div>${tx('p',p[3],p[4])}<button class="more" data-project="${i}">${tx('span','查看项目档案','View project profile')}${ar}</button></li>`).join('');
+$('#areacards').innerHTML=AREAS.map(a=>`<li><div class="hang"><img src="${a[5]}" alt="" loading="lazy">${tx('h3 class="v"',a[1],a[2],` style="color:${a[6]}"`)}</div>${tx('p',a[3],a[4])}<button class="more" data-area="${a[0]}">${tx('span','查看相关需求','Explore needs')}${ar}</button></li>`).join('');
+$('#who').innerHTML=ROLES.slice(0,6).map(r=>`<button data-form="${r[0]}">${tx('b',r[1],r[2])}${tx('span',r[3],r[4])}</button>`).join('');
+$('#orgs').innerHTML=ORGS.map(o=>`<li><div>${tx('h3',o[0],o[1])}${fn(o[1]+'. '+o[4]+'. Prospect.')}</div>${tx('p',o[2],o[3])}<a class="more" href="${o[5]}" target="_blank" rel="noopener noreferrer">${tx('span','访问官网','Official website')}<svg viewBox="0 0 18 18" aria-hidden="true" style="height:15px"><use href="#o"/></svg></a></li>`).join('');
+$('#filters').innerHTML=[['all','全部','All'],...AREAS].map(a=>`<button data-k="${a[0]}" aria-pressed="${a[0]=='all'}" ${bi([a[1],a[2]])}>${a[1]}</button>`).join('');
+$('#needlist').innerHTML=NEEDS.map((n,i)=>`<li data-k="${n[0]}"><div>${tx('h3',n[1],n[2])}${fn('Example, unverified')}</div><div>${tx('p',n[3],n[4])}${tx('p class="sk"','技能：'+n[5],'Skills: '+n[6])}</div><button class="more" data-need="${i}">${tx('span','了解任务详情','Explore task')}${ar}</button></li>`).join('');
+$('#idx').innerHTML=nav.innerHTML;
+$('#meet').innerHTML=`<svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">${RIVERS.map(([,,y],i)=>{let d='';for(let k=0;k<=90;k++){const u=k/90,e=u*u*(3-2*u),w=(1-u)**1.2*Math.min(1,u*5);d+=(k?'L':'M')+(u*1000).toFixed(1)+' '+(y+(50-y)*e+w*(2.6*Math.sin(u*(15+i*2.3)+i*1.7)+1.2*Math.sin(u*37+i))).toFixed(2)}return `<path d="${d}"/>`}).join('')}</svg><ul>${RIVERS.map(r=>tx('li',r[0],r[1],` style="--y:${r[2]}"`)).join('')}</ul>`;
+// one hundred strings: lengths follow a ridge and its reflection, colours follow the hours of the scroll
+$$('.strings').forEach(v=>v.innerHTML=Array.from({length:100},(_,i)=>{const u=i/99,r=.5+.5*Math.sin(u*9+1)*Math.cos(u*4.1),h=26+150*r**1.4+46*Math.abs(Math.sin(i*2.4))*r+16*Math.abs(Math.sin(i*5.7)),C=[[226,138,112],[206,150,44],[74,128,112],[214,104,58],[38,62,110]],f=u*4,k=Math.min(3,Math.floor(f)),c=C[k].map((a,j)=>Math.round(a+(C[k+1][j]-a)*(f-k)));return `<line x1="${5+i*10}" x2="${5+i*10}" y1="${(190-h).toFixed(1)}" y2="${(190+h*.42).toFixed(1)}" stroke="rgb(${c})"/>`}).join(''));
+paint.insertAdjacentHTML('beforeend',S.map((s,i)=>`<span class="snap" style="left:calc(var(--W)*${small.matches?s.m:s.a})"></span><article class="stop" style="--a:${s.a};--m:${s.m};--mist:${s.mist};--mist2:${s.m2};color:${s.ink}"><h3 class="v" ${bi(s.n)}>${s.n[0]}</h3><div><p class="fine" lang="en" style="color:inherit">${STAT[s.first||0]}</p><p ${bi(s.t)}>${s.t[0]}</p><button class="btn" data-i="${i}"><span data-en="View example profile">查看区域档案示例</span><svg aria-hidden="true"><use href="#r"/></svg></button></div></article>`).join(''));
+day.innerHTML=`<svg viewBox="0 0 500 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34Q250 -18 500 34"/></svg><span id="orb"></span>`+S.map((s,i)=>`<button data-i="${i}"><i ${bi(s.d)}>${s.d[0]}</i><span ${bi(s.r)}>${s.r[0]}</span></button>`).join('');
+$('#flock').innerHTML=[[0,60],[34,46],[30,78],[70,32],[64,94],[108,20],[150,10]].map(([x,y],k)=>`<path style="--k:${k}" d="M${280-x-22} ${y}q6-9 11-1q5-8 11 1"/>`).join('');
+
+// Pages: the address after # names a place; show the page that holds it
+let page=$('#p-home');
+const title=()=>(page.id=='p-home'?'':page.querySelector('h1').textContent.replace(/​/g,'')+' · ')+L(['一江共生','Yangtze Together']);
+function route(e){const t=document.getElementById(location.hash.slice(1)),p=t?.closest('.page')||(t?page:$('#p-home')),turn=p!=page;
+ $$('.page').forEach(x=>x.hidden=x!=p);page=p;document.title=title();shut(false);const face=p.querySelector('.band img');if(face)face.loading='eager';
+ $$('#nav a,#idx a').forEach(a=>{const q=$(a.hash);q.closest('.page')==p&&p.id!='p-home'?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ if(turn){layout();t&&t!=p.firstElementChild&&p.contains(t)?t.scrollIntoView({behavior:'instant'}):scrollTo({top:0,behavior:'instant'});if(e)(t?.querySelector('h1,h2')||p.querySelector('h1')).focus?.({preventScroll:true})}
+ else if(!e&&t&&t.id!='home')t.scrollIntoView({behavior:'instant'});tone()}
+
+// Language
+const bil=$$('[data-en]');bil.forEach(e=>e.dataset.zh??=e.textContent);
+const still=()=>{$('#idea').placeholder=L(['例如：共创一份自然观察手册','Example: co-create a nature guide']);$('#filters').setAttribute('aria-label',L(['按领域筛选','Filter by area']));document.title=title();document.body.classList.toggle('still',paused);$('#pause').textContent=paused?L(['播放动态','Play motion']):L(['暂停动态','Pause motion'])};
+$('#lang').onclick=()=>{en=!en;document.documentElement.lang=en?'en':'zh-CN';
+ bil.forEach(e=>e.textContent=en?e.dataset.en:e.dataset.zh);
+ const b=$('#lang');b.textContent=en?'中文':'EN';b.lang=en?'zh-CN':'en';b.setAttribute('aria-label',en?'切换到中文':'Switch to English');
+ $$('.x').forEach(e=>e.setAttribute('aria-label',L(['关闭','Close'])));
+ $('#prev').setAttribute('aria-label',L(['上一江段','Previous region']));$('#next').setAttribute('aria-label',L(['下一江段','Next region']));
+ roll.setAttribute('aria-label',L(['长江区域长卷','Yangtze region scroll']));still()};
+$('#pause').onclick=()=>{paused=!paused;still()};still();
+
+// The scroll. With a mouse, scrolling down travels the river; on touch it is swiped sideways.
+const fine=matchMedia('(min-width:900px) and (pointer:fine)');
+let pin=false,x=0,river=false;
+const max=()=>roll.scrollWidth-roll.clientWidth;
+// the last picture stops where its words and the moon are both in view
+const wide=()=>paint.offsetHeight*1.7,A=i=>small.matches?S[i].m:i==4?Math.max(3.98,4.62-.72*roll.clientWidth/wide()):S[i].a;
+const at=i=>i<0?0:Math.min(max(),paint.offsetLeft-roll.offsetLeft+wide()*A(i));
+const want=()=>Math.max(0,Math.min(max(),scrollY-sec.offsetTop));
+function layout(){if(!roll.clientWidth)return;const i=cur,inside=pin&&river;paint.style.setProperty('--e',Math.min(5,A(4)+roll.clientWidth/wide()));$$('.stop').forEach((e,k)=>e.style.setProperty('--a',A(k)));pin=fine.matches&&!calm;document.body.classList.toggle('pin',pin);
+ sec.style.height=pin?$('.stick').offsetHeight+max()+'px':'';
+ $$('.snap').forEach((e,k)=>e.style.left=`calc(var(--W)*${A(k)})`);
+ if(inside)scrollTo({top:sec.offsetTop+at(i),behavior:'instant'});if(pin)x=roll.scrollLeft=want();sync()}
+const go=i=>{i=Math.max(0,Math.min(4,i));const b=calm?'auto':'smooth';pin?scrollTo({top:sec.offsetTop+at(i),behavior:b}):roll.scrollTo({left:at(i),behavior:b})};
+function sync(){if(!roll.clientWidth)return;const p=roll.scrollLeft;let f=0;for(let i=0;i<4;i++){const a=i?at(i):0,b=at(i+1);if(p>=a)f=i+Math.min(1,(p-a)/Math.max(1,b-a))}
+ cur=Math.round(f);const u=(f+.5)/5,k=Math.min(3,Math.floor(f)),q=f-k,o=$('#orb');
+ o.style.transform=`translate(${u*day.clientWidth}px,${(1-u)*(1-u)*34-2*u*(1-u)*18+u*u*34}px)`;
+ o.style.background=`rgb(${S[k].orb.map((v,j)=>Math.round(v+(S[k+1].orb[j]-v)*q))})`;
+ $$('#day button').forEach((b,i)=>i==cur?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
+ $('#prev').disabled=cur==0;$('#next').disabled=cur==4;tone()}
+const marks=$$('[data-t]');
+function tone(){river=page.id=='p-home'&&scrollY>sec.offsetTop&&scrollY<=sec.offsetTop+max()+2;let t='solid';
+ for(const e of marks){const r=e.getBoundingClientRect();if(r.height&&r.top<=34)t=e.dataset.t=='hero'&&r.bottom<r.height*.45?'ink':e.dataset.t}
+ head.dataset.tone=t=='day'?TONE[cur]:t}
+roll.addEventListener('scroll',sync,{passive:true});addEventListener('scroll',tone,{passive:true});
+let lt=0;const ease=now=>{const dt=now-lt;lt=now;if(pin){const w=want();if(Math.abs(w-x)>.3){x+=(w-x)*(1-Math.exp(-dt/95));roll.scrollLeft=x}else if(x!=w){x=w;roll.scrollLeft=w}}requestAnimationFrame(ease)};requestAnimationFrame(ease);
+const ro=new ResizeObserver(layout);ro.observe(roll);fine.addEventListener('change',layout);
+day.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+roll.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d&&e.target==roll){e.preventDefault();go(cur+d)}};
+roll.addEventListener('focusin',e=>{const b=e.target.closest('.stop .btn');if(b&&pin&&b.matches(':focus-visible')&&+b.dataset.i!=cur)go(+b.dataset.i)});
+
+// Menu
+const shut=v=>{const o=nav.classList.toggle('open',v);head.classList.toggle('open',o);menu.setAttribute('aria-expanded',o)};
+menu.onclick=()=>shut();addEventListener('keydown',e=>{if(e.key=='Escape')shut(false)});
+let tid;const toast=t=>{const b=$('#toast');b.textContent=t;b.classList.add('on');clearTimeout(tid);tid=setTimeout(()=>b.classList.remove('on'),3200)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;shut(false);
+ if(a.className=='skip'){e.preventDefault();const t=$(a.hash);t.scrollIntoView({behavior:'instant'});const h=t.querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true})}
+ else if(a.hash==location.hash||a.hash=='#home'&&page.id=='p-home'){e.preventDefault();const t=$(a.hash),b=calm?'auto':'smooth';t.matches('.band,.hero')?scrollTo({top:0,behavior:b}):t.scrollIntoView({behavior:b})}});
+addEventListener('hashchange',route);
+
+// Dialogs
+const show=(src,name,note,lines,label,next)=>{pic.hidden=!src;if(src)pic.src=src;$('#pn').textContent=name;$('#pf').textContent=note;$('#pd').replaceChildren(...lines.map(t=>Object.assign(document.createElement('p'),{textContent:t})));
+ const b=$('#want');b.hidden=!label;b.textContent=label||'';b.onclick=()=>{$('#prof').close();next()};$('#prof').showModal();$('#prof').scrollTop=0};
+const face=k=>AREAS.find(a=>a[0]==k)[5],join=()=>{location.hash='volunteer'};
+let role;const form=k=>{if(k=='volunteer'||k=='youth')return join();role=ROLES.find(r=>r[0]==k);$('#fn').textContent=L([role[1]+'合作意向',role[2]+': interest']);$('#ask').showModal()};
+const pick=k=>{$$('#filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k));$$('#needlist li').forEach(l=>l.hidden=k!='all'&&l.dataset.k!=k)};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(b.closest('.stop')){const s=S[d.i];show($$('#paint>img')[d.i].src,L(s.n),'Sample regional profile. Community name, natural and cultural assets, verified needs, local contacts, project status and feedback: pending interviews and consent.',[L(s.t)],L(['提出社区合作意向','Express community interest']),()=>form('community'))}
+ else if(d.form)form(d.form);
+ else if(d.k)pick(d.k);
+ else if(d.area){pick(d.area);location.hash='tasks'}
+ else if(d.need){const n=NEEDS[d.need];show(face(n[0]),L([n[1],n[2]]),'Example, not open for recruitment. Community, timeline, safety requirements and consent remain unconfirmed.',[L([n[3],n[4]]),L(['所需技能：'+n[5],'Skills: '+n[6]]),L(['预期交付：'+n[7],'Deliverable: '+n[8]])],L(['登记参与意向（演示）','Preview interest form']),join)}
+ else if(d.project=='0')location.hash='waste';
+ else if(d.project){const p=PROJECTS[d.project];show(face(p[0]),L([p[1],p[2]]),'Proposed, in planning. No verified progress or community feedback yet.',[L([p[3],p[4]]),L(['实施流程：社区访谈、共同设计、小规模测试、交付、回访。','Process: community interviews, co-design, small-scale test, delivery, follow-up.'])],L(['了解如何参与（演示）','Preview how to join']),join)}
+ else if('story' in d)show('',L(['社区故事与行动手记','Community stories and field notes']),'No fabricated stories, private youth data or sensitive species locations.',[L(['计划每月发布两条经授权内容：社区声音、自然文化知识、行动过程或成果回访。','Two authorised updates are planned each month: community voices, nature and culture, action progress or impact follow-up.'])])});
+$$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target==d||e.target.closest('.x'))d.close()}));
+$('#form').onsubmit=e=>{e.preventDefault();e.target.reset();$('#ask').close();toast(L(['演示完成，没有发送任何信息','Preview complete. Nothing was sent.']))};
+
+// Living pictures: the still picture stays underneath, so without WebGL the page is simply still.
+const FS=`#version 300 es
+precision highp float;out vec4 o;uniform sampler2D I,M;uniform vec2 R,Q;uniform float T,E,N;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*n(p);p=p*2.03+7.1;a*=.5;}return s;}
+void main(){vec2 u=gl_FragCoord.xy/R;float ra=R.x/R.y,qa=Q.x/Q.y;u=(u-.5)*(ra>qa?vec2(1,qa/ra):vec2(ra/qa,1))+.5;
+ vec2 v=vec2(u.x,1.-u.y),m=texture(M,v).rg;float near=1.-u.y;
+ float w=n(vec2(u.x*70.,v.y*260.-T*1.3))+n(vec2(u.x*31.+T*.4,v.y*120.-T*.7))-1.;
+ vec3 c=texture(I,v+m.r*vec2(w*.0030,w*.0016)*near*(1.-N)).rgb;
+ c+=m.r*smoothstep(.45,1.,w)*vec3(.22,.17,.14)*near*(1.-N*.45);
+ if(N>.5){vec3 g=max(c-textureLod(I,v,4.).rgb,0.);float k=n(v*vec2(Q.x/Q.y,1.)*210.+vec2(0.,T*.9))*n(v*95.-T*.5);c+=g*(k*3.4-.75)*(1.-m.r)*step(.06,max(g.r,g.b))*(1.-smoothstep(.32,.37,v.y)+smoothstep(.58,.62,v.y));}
+ float d=fb(vec2(u.x*qa*2.6-T*.020,v.y*9.+T*.004))*fb(vec2(u.x*qa*1.3-T*.011,v.y*4.)+3.);
+ float a=smoothstep(.16,.46,d)*smoothstep(.30,.75,m.g)*smoothstep(1.02,.86,m.g)*(1.-m.r*.6);
+ c=mix(c,N>.5?mix(vec3(.52,.50,.68),vec3(.98,.74,.64),exp(-pow((u.x-.47)*3.,2.))):mix(vec3(.80,.85,.91),vec3(1.,.90,.84),smoothstep(.35,.7,u.x)),a*mix(.62,.14,N));
+ c*=mix(vec3(.80,.83,.92),vec3(1),E);o=vec4(c+(h(gl_FragCoord.xy)-.5)/200.,1);}`;
+const living=async(box,night,mask)=>{const cv=box.querySelector('canvas'),g=cv.getContext('webgl2',{antialias:false,alpha:false});if(!g){cv.remove();if(!night)$('#pause').hidden=true;return}
+ const load=s=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=s});
+ const pr=g.createProgram();for(const [t,s] of [[g.VERTEX_SHADER,'#version 300 es\nvoid main(){gl_Position=vec4(vec2(gl_VertexID==1?3:-1,gl_VertexID==2?3:-1),0,1);}'],[g.FRAGMENT_SHADER,FS]]){const k=g.createShader(t);g.shaderSource(k,s);g.compileShader(k);g.attachShader(pr,k)}
+ g.linkProgram(pr);if(!g.getProgramParameter(pr,g.LINK_STATUS)){console.error(g.getProgramInfoLog(pr));cv.remove();return}
+ g.useProgram(pr);const u=k=>g.getUniformLocation(pr,k),uR=u('R'),uQ=u('Q'),uT=u('T'),uE=u('E');g.uniform1f(u('N'),night);g.uniform1i(u('I'),0);g.uniform1i(u('M'),1);
+ const tex=(i,im)=>{g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,g.createTexture());g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,im);for(const k of [g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T])g.texParameteri(g.TEXTURE_2D,k,g.CLAMP_TO_EDGE);g.generateMipmap(g.TEXTURE_2D)};
+ const mq=matchMedia('(max-aspect-ratio:4/5)');let size=[1,1],ready=false;
+ const pick=async()=>{const k=+mq.matches,[a,b]=await Promise.all([load(k?box.querySelector('source').srcset:box.querySelector('img').getAttribute('src')),load(mask[k])]);tex(0,a);tex(1,b);size=[a.width,a.height];ready=true};
+ await pick();mq.addEventListener('change',pick);
+ let on=true,last=0,t=20,t0=performance.now();const see=new IntersectionObserver(e=>on=e[0].isIntersecting);see.observe(cv);
+ const draw=now=>{requestAnimationFrame(draw);if(!on||!ready||now-last<30)return;const dt=Math.min(80,now-last);last=now;if(!paused)t+=dt/1000;
+  const k=Math.min(devicePixelRatio||1,Math.sqrt(2.6e6/(cv.clientWidth*cv.clientHeight))),W=Math.round(cv.clientWidth*k),H=Math.round(cv.clientHeight*k);
+  if(cv.width!=W||cv.height!=H){cv.width=W;cv.height=H}g.viewport(0,0,W,H);
+  const e=calm?1:Math.min(1,(now-t0)/3200);g.uniform2f(uR,W,H);g.uniform2f(uQ,...size);g.uniform1f(uT,t);g.uniform1f(uE,1-(1-e)**3);g.drawArrays(g.TRIANGLES,0,3)};
+ requestAnimationFrame(draw)};
+living($('#home'),0,['a/herom.jpg','a/tallm.jpg']);
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();living($('#end'),1,['a/endm.jpg','a/endtm.jpg'])}},{rootMargin:'900px'}).observe($('#end'));
+route();layout();
+}
+</script>
+</body>
+</html>
