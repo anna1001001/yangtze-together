@@ -75,11 +75,9 @@ header button{min-height:44px;min-width:44px;padding:0 4px;border:0;background:n
 /* handscroll */
 #communities{position:relative}
 .stick{position:sticky;top:0;height:100vh;height:100svh;min-height:calc(440px + var(--rail));display:flex;flex-direction:column;background:var(--paper)}
-#roll{flex:1;overscroll-behavior-x:contain;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:none}
-#roll::-webkit-scrollbar{display:none}
-.pin #roll{overflow:hidden;scroll-snap-type:none}
+#roll{flex:1;display:flex;overflow:hidden;touch-action:pan-y}
 #roll:focus-visible{outline-offset:-5px}
-.lead{flex:none;position:relative;width:clamp(300px,40vw,680px);height:var(--H);padding:calc(68px + 3vh) clamp(28px,3.4vw,60px) clamp(22px,4vh,44px) var(--gut);display:flex;flex-direction:column;justify-content:space-between;gap:20px;scroll-snap-align:start;border-right:clamp(12px,1.6vw,26px) solid var(--silk)}
+.lead{flex:none;position:relative;width:clamp(300px,40vw,680px);height:var(--H);padding:calc(68px + 3vh) clamp(28px,3.4vw,60px) clamp(22px,4vh,44px) var(--gut);display:flex;flex-direction:column;justify-content:space-between;gap:20px;border-right:clamp(12px,1.6vw,26px) solid var(--silk)}
 h2{font-size:clamp(40px,8vh,82px);line-height:1.34;font-weight:300;letter-spacing:.06em;word-break:keep-all}
 .lead h2{align-self:flex-end;height:6.7em}
 :lang(en) h2{font-size:clamp(34px,3.6vw,62px);line-height:1.1;letter-spacing:-.015em;word-break:normal}
@@ -87,7 +85,6 @@ h2{font-size:clamp(40px,8vh,82px);line-height:1.34;font-weight:300;letter-spacin
 .lead p{max-width:24em}.lead b{font-weight:500;color:#8d3f2b}
 .paint{flex:none;position:relative;width:calc(var(--W)*var(--e,5));height:var(--H);overflow:hidden;background:#9fb4c6;user-select:none}
 .paint>img{position:absolute;top:0;height:100%;width:calc(var(--W) + 1px);left:calc(var(--W)*var(--i));max-width:none;pointer-events:none}
-.snap{position:absolute;top:0;width:1px;height:1px;scroll-snap-align:start}
 .stop{position:absolute;top:calc(68px + 2.5vh);left:calc(var(--W)*var(--a) + var(--gut));display:flex;align-items:flex-end;gap:clamp(18px,2vw,34px);width:min(560px,calc(100vw - 2*var(--gut)))}
 .stop::before{content:"";position:absolute;inset:-16% -18% -34% -24%;background:radial-gradient(closest-side,var(--mist) 18%,color-mix(in srgb,var(--mist) 62%,transparent) 56%,color-mix(in srgb,var(--mist) 18%,transparent) 84%,transparent);z-index:-1}
 .stop{z-index:1}
@@ -123,11 +120,14 @@ dialog h3+.fine{margin-bottom:14px}.rail .fine{max-width:none;text-wrap:wrap;gri
 .skip svg{width:14px;height:18px;fill:none;stroke:currentColor;stroke-width:1.3}
 
 /* after the scroll */
-.res{padding:clamp(72px,10vw,150px) var(--gut);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:36px 7vw;align-items:start}
+.res{padding:clamp(72px,9vw,130px) var(--gut);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) minmax(0,1.5fr);gap:20px 3.4vw;align-items:center}:lang(zh) .res h3{max-width:4.8em}
+/* one stone for each river on the list, top to bottom; the stone answers when its line is touched */
+.stones{position:relative;aspect-ratio:1;max-width:440px;width:100%;justify-self:center}.stones img{position:absolute;inset:0;width:100%;height:100%;transition:transform .7s cubic-bezier(.16,1,.3,1),filter .4s}
+.res:has(a:nth-child(1):is(:hover,:focus-visible)) img:nth-child(4),.res:has(a:nth-child(2):is(:hover,:focus-visible)) img:nth-child(3),.res:has(a:nth-child(3):is(:hover,:focus-visible)) img:nth-child(2),.res:has(a:nth-child(4):is(:hover,:focus-visible)) img:nth-child(1){transform:translateX(5%);filter:brightness(1.12) saturate(1.12)}
 .res h3{font-size:clamp(30px,3.2vw,50px);line-height:1.3;font-weight:300;margin-bottom:16px}
 .res h3+p{margin-bottom:10px}
-.res a{display:grid;grid-template-columns:minmax(0,1fr) auto 18px;align-items:baseline;gap:2px 22px;padding:18px 0;border-bottom:1px solid #14222f55;font:300 clamp(24px,2.8vw,42px)/1.3 var(--serif);text-decoration:none;transition:padding .5s cubic-bezier(.16,1,.3,1)}
-.res a i{font:400 16px/1.4 var(--sans);color:#41536a}:lang(en) .res a i{display:none}
+.res a{display:grid;grid-template-columns:minmax(0,1fr) 18px;align-items:center;gap:0 22px;padding:15px 0;border-bottom:1px solid #14222f40;font:400 clamp(24px,2.1vw,32px)/1.35 var(--serif);text-decoration:none;transition:padding .5s cubic-bezier(.16,1,.3,1)}
+.res a i{grid-area:2/1;font:400 14px/1.5 var(--sans);color:#41536a}.res a svg{grid-area:1/2/3/3}:lang(en) .res a i{display:none}
 .res a:hover{padding-left:18px}.res a svg{align-self:center;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.2}
 
 /* shared page parts */
@@ -139,6 +139,9 @@ dialog h3+.fine{margin-bottom:14px}.rail .fine{max-width:none;text-wrap:wrap;gri
 .big{font:300 clamp(20px,1.75vw,27px)/1.95 var(--serif);max-width:34em}:lang(en) .big{line-height:1.6}
 .go{display:flex;flex-wrap:wrap;gap:14px 18px;margin-top:34px}
 .sec .fine{margin-top:20px}
+/* the tray landscape stands on the edge of the next section, as on a table */
+#start{position:relative;z-index:1;padding-bottom:0;overflow-x:clip}#start .duo{grid-template-columns:minmax(0,5fr) minmax(0,9fr);gap:0 3vw;align-items:start}#start .duo>div{grid-column:1}#start .duo>div:first-child{display:contents}#start h2{grid-column:1/-1}#start .duo>div+div{margin:40px 0 clamp(40px,5vw,80px)}
+.isle{grid-area:2/2/4/3;align-self:end;width:calc(100% + var(--gut));max-width:none;height:auto;margin:-9% calc(var(--gut)*-1) -5% 0}
 .duo{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px 8vw;align-items:end}
 .head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 8vw;align-items:end;margin-bottom:clamp(40px,5vw,76px)}
 /* the paper of the page climbs into the picture and carries its title */
@@ -153,10 +156,18 @@ dialog h3+.fine{margin-bottom:14px}.rail .fine{max-width:none;text-wrap:wrap;gri
 .hear{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:40px 5vw;align-items:end;overflow:hidden}
 .hear .strings{width:calc(100% + var(--gut))}
 /* ruled columns, as in an old printed book */
-.leaves{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-left:1px solid #14222f66}
-.leaves li{display:flex;flex-direction:column;gap:22px;padding:6px clamp(14px,1.4vw,24px) 8px;border-right:1px solid #14222f66}
-.leaves h3{align-self:flex-start;height:10.6em;font-size:clamp(25px,2.2vw,34px)}:lang(en) .leaves h3{height:auto;min-height:4.8em;font-size:clamp(21px,1.75vw,28px)}
-.leaves p{font-size:15px;line-height:1.75;flex:1}:lang(en) .leaves p{line-height:1.55}
+/* six small things afloat on a river; the first in each row draws the water from edge to edge, one wave for every two */
+.leaves{--n:6;--e:calc(var(--gut) - 14px);container-type:inline-size;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));margin:0 calc(-1*var(--gut));padding:0 var(--e);overflow-x:clip}
+.leaves li{--toy:min(17.8vw,300px);position:relative;display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;padding:0 14px}
+.leaves li::before{position:absolute;left:calc(-1*var(--e));width:calc(100cqw + 2*var(--e));top:calc(var(--toy)*.44);height:calc(var(--toy)*.62);background:var(--flow) var(--e) 0/calc(200cqw/var(--n)) 100%}
+.leaves li:first-child::before{content:""}
+.toy{position:relative;display:grid;place-items:end center;height:calc(var(--toy)*1.04);margin:0 -14px 12px;transform:translateY(-7%);transition:transform .9s cubic-bezier(.16,1,.3,1)}
+.toy img{width:var(--toy);max-width:none;height:auto;aspect-ratio:1;animation:bob 5.4s ease-in-out infinite alternate;animation-delay:calc(var(--k)*-1.9s)}
+.leaves li:nth-child(even) .toy{transform:translateY(5%)}
+.leaves li:hover .toy{transform:translateY(-12%) rotate(-4deg) scale(1.05)}.leaves li:nth-child(even):hover .toy{transform:translateY(0) rotate(4deg) scale(1.05)}
+.leaves h3{font-size:clamp(21px,1.6vw,25px);line-height:1.35;letter-spacing:.02em}:lang(zh) .leaves h3{word-break:keep-all}:lang(en) .leaves h3{font-size:clamp(20px,1.5vw,23px)}
+.leaves p{font-size:15px;line-height:1.75;margin:8px 0 4px}:lang(en) .leaves p{line-height:1.5}
+.head:has(+.leaves){margin-bottom:clamp(8px,1.6vw,28px)}
 ol,ul,dl,dd{margin:0;padding:0;list-style:none}
 .more{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:none;text-align:left;text-decoration:underline}.more svg{flex:none;width:18px;height:10px;fill:none;stroke:currentColor;stroke-width:1.3;transition:transform .4s cubic-bezier(.16,1,.3,1)}.more:hover svg{transform:translateX(6px)}
 .rows li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.35fr) auto;gap:8px 5vw;align-items:baseline;padding:28px 0;border-bottom:1px solid #14222f55}.rows li:first-child{border-top:1px solid #14222f55}
@@ -199,13 +210,16 @@ ol,ul,dl,dd{margin:0;padding:0;list-style:none}
 /* before dawn: the river runs on into the Milky Way */
 footer{position:relative;color:#fff;background:var(--night);min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;gap:60px;padding:clamp(104px,15vh,160px) var(--gut) 24px;overflow:hidden}
 footer picture,footer picture img,footer canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-footer::before{content:"";position:absolute;inset:0 30% 30% 0;z-index:1;background:radial-gradient(72% 61% at 26% 24%,#101c3e99,#101c3e00)}
-footer::after{content:"";position:absolute;inset:62% 0 0;z-index:1;background:linear-gradient(#171a3600,#171a36e6)}
+footer::before{content:"";position:absolute;inset:0 30% 30% 0;z-index:1;background:radial-gradient(68% 58% at 24% 26%,#1a1a40a0,#241a4400)}:lang(en) footer::before{background:radial-gradient(66% 66% at 24% 34%,#1a1a40a0,#241a4400)}
+/* this shade grows with the index and the notes, so they stay readable over the bright river */
+footer>div::before{content:"";position:absolute;z-index:-1;inset:-90px calc(-1*var(--gut)) -24px;background:linear-gradient(#171a3600,#171a3680 90px,#171a36cc)}
 footer>h2,footer>div{position:relative;z-index:2}
 footer h2{font-size:clamp(40px,min(5.6vw,10.4vh),104px);line-height:1.32;letter-spacing:.08em}footer h2 span{display:block}
 :lang(en) footer h2{font-size:clamp(34px,min(4.3vw,8.4vh),80px);line-height:1.08;letter-spacing:-.02em}:lang(en) footer h2 span{max-width:8.4em}
-.idx{display:flex;flex-wrap:wrap;gap:0 clamp(18px,2.4vw,40px);margin-bottom:12px}.idx a{line-height:44px;text-decoration:none}.idx a:hover{text-decoration:underline}
-footer .fine{max-width:96em}
+.foot2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 6vw;align-items:end;padding-bottom:16px;border-bottom:1px solid #ffffff4d}
+.mark{font:500 26px/1.3 var(--serif);letter-spacing:.1em}.mark i{display:block;font:400 13px/1.6 var(--serif);letter-spacing:.04em}:lang(en) .mark{letter-spacing:0}:lang(en) .mark i{display:none}
+.idx{display:grid;grid-template-columns:repeat(4,auto);gap:0 clamp(22px,3vw,52px)}.idx a{font:400 16px/44px var(--serif);letter-spacing:.04em;text-decoration:none;white-space:nowrap}:lang(en) .idx a{letter-spacing:0}.idx a:hover{text-decoration:underline}
+.notes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1.6fr) minmax(0,1.2fr);gap:10px clamp(20px,3vw,52px);padding-top:16px}footer .fine{font-weight:350;color:#ffffffd1;text-wrap:balance}
 
 dialog{width:min(600px,calc(100vw - 32px));max-height:90svh;border:0;padding:0;background:#fff;color:var(--ink);overflow:auto}
 dialog::backdrop{background:#0d1a2cb8}
@@ -225,7 +239,7 @@ select,textarea{display:block;width:100%;min-height:48px;padding:10px;border:1px
  #menu{display:block}
  nav{display:none;max-height:100vh;max-height:100svh;overflow-y:auto;position:absolute;inset:0 0 auto;z-index:-1;background:var(--paper);color:var(--ink);padding:84px var(--gut) 28px;flex-direction:column;align-items:flex-end;gap:0}
  nav.open{display:flex}nav a{font:300 25px/52px var(--serif)}
- header.open{color:var(--ink)!important}.leaves{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:48px}.rows li{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}.rows li>:last-child{grid-column:2;justify-self:start}
+ header.open{color:var(--ink)!important}#start .duo{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 6vw}#start .duo>div+div{grid-column:2;margin:24px 0 0}.isle{grid-area:3/1/4/3;width:calc(100% + var(--gut)*2);margin:-5% calc(var(--gut)*-1) -5%}.leaves{--n:3}.leaves li:nth-child(4)::before{content:"";background-position-x:calc(var(--e) - 100cqw/3)}.leaves li{--toy:min(33vw,320px);padding-bottom:34px}.rows li{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}.rows li>:last-child{grid-column:2;justify-self:start}
 }
 @media(max-width:760px){
  :root{--rail:150px}
@@ -248,23 +262,23 @@ select,textarea{display:block;width:100%;min-height:48px;padding:10px;border:1px
  .duo,.head,.hear,.five,:lang(en) .five,.safe,:lang(en) .safe,.tale,.defs,.defs.three{grid-template-columns:minmax(0,1fr)}
  .sec{padding-top:72px;padding-bottom:72px}.sec h2{font-size:clamp(28px,8.6vw,48px)}:lang(en) .sec h2{font-size:clamp(28px,8.2vw,46px)}.more{font-size:15px;gap:8px}.band{--bh:max(430px,66svh)!important}.band+.sec{padding-top:26px}
  .band h1{font-size:min(46px,calc((var(--bh) - 136px)/var(--c)/1.07))}
- .leaves{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}.leaves h3{font-size:24px;height:10.4em}.leaves li{padding:4px 14px 4px}:lang(en) .leaves h3{font-size:21px;min-height:3.6em}
+ .leaves{--n:2;--e:calc(var(--gut) - 10px)}.leaves li:nth-child(4)::before{content:none}.leaves li:nth-child(odd)::before{content:"";background-position-x:var(--e)}.leaves li{--toy:min(48vw,300px);padding:0 10px 28px}.toy{margin:0 -10px 8px}.leaves h3{font-size:21px}:lang(en) .leaves h3{font-size:19px}
  .rows li{grid-template-columns:minmax(0,1fr);padding:22px 0}.rows li>:last-child{grid-column:1}
  .hear .strings,.strings{width:calc(100% + 2*var(--gut));margin:0 calc(-1*var(--gut))}
  .five ol{justify-self:center;gap:20px;font-size:min(5.4vw,21px)}
  .four{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 26px}.four p{font-size:15px;line-height:1.65}
  .flow{display:block;margin-top:40px;padding-left:34px}.flow svg{display:none}.flow::before{content:"";position:absolute;left:7px;top:16px;bottom:16px;width:1px;background:currentColor}.flow li{padding:9px 0;text-align:left;font-size:21px}.flow li::before,.flow li:nth-of-type(even)::before{left:-34px;top:16px;margin:0}
  .gauges{grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:0 10px 0 var(--gut)}.gauges li{gap:4px}.gauges li::before{width:16px;height:270px;background-size:1.5px 100%,7px 100%,14px 100%}.gauges h3{font-size:22px;letter-spacing:.04em}:lang(en) .gauges h3{writing-mode:vertical-rl;font-size:18px;padding-bottom:20px}.gauges .fine{display:none}.gauges li:first-child .fine{display:block;left:0;bottom:4px;white-space:nowrap}.gauges b{bottom:24px;line-height:1.2}
- .meet{height:600px}.res a{grid-template-columns:minmax(0,1fr) 18px;gap:0 14px}.res a i{grid-row:2}
- .idx{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:0}:lang(en) .idx{grid-template-columns:repeat(2,auto)}.idx a{font-size:15px}
+ .meet{height:600px}
+ .foot2{grid-template-columns:minmax(0,1fr);gap:2px;padding-bottom:8px}.mark{display:none}.idx{justify-content:space-between;gap:0}:lang(en) .idx{grid-template-columns:repeat(2,auto)}.idx a{font-size:15px}.notes{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px;padding-top:12px}
  footer{gap:40px;padding-bottom:14px}footer .fine{font-size:11px}
- .res{grid-template-columns:minmax(0,1fr)}
+ #start .duo{grid-template-columns:minmax(0,1fr)}#start .duo>div+div{grid-column:1;margin:32px 0 0}.isle{grid-area:auto;width:calc(100% + var(--gut)*2.6);margin:-2% calc(var(--gut)*-1.3) -5%}.res{grid-template-columns:minmax(0,1fr)}.stones{max-width:290px}:lang(zh) .res h3{max-width:none}
 }
 /* the longer English menu reaches the cliff: let the morning haze run behind it */
 @media(min-width:1181px){:lang(en) header[data-tone=hero]::before{opacity:1;background:linear-gradient(#f3dfdcb0 35%,#f3dfdc00)}}
 /* short screens */
 @media(max-height:560px) and (orientation:landscape){:lang(en) .title{top:auto;bottom:50%;gap:8px}:lang(en) .title h1{font-size:36px;max-width:none}footer{padding-top:72px!important;gap:14px!important}.idx{grid-template-columns:repeat(4,auto)!important}:lang(en) footer h2{font-size:30px}:lang(en) footer h2 span{max-width:none}.birds{display:none}}
-@media(max-width:374px){footer{padding-top:70px!important;gap:18px!important}:lang(en) footer h2{font-size:24px!important}:lang(en) footer h2 span{max-width:none!important}}
+@media(max-width:374px){.leaves h3{font-size:17px!important;letter-spacing:0}.idx a{font-size:13px!important;letter-spacing:0}footer{padding-top:70px!important;gap:18px!important}:lang(en) footer h2{font-size:24px!important}:lang(en) footer h2 span{max-width:none!important}}
 @media(max-width:1180px) and (max-height:560px){nav.open{flex-flow:row wrap;justify-content:flex-end;gap:0 30px;padding-top:70px}}
 @media(max-height:720px) and (min-width:761px){:lang(zh) .lead{flex-direction:row-reverse;align-items:flex-end}:lang(zh) .lead h2{align-self:flex-start;flex:none}}
 @media(max-height:700px) and (max-width:760px){
@@ -275,7 +289,7 @@ select,textarea{display:block;width:100%;min-height:48px;padding:10px;border:1px
  .lead{width:88vw;font-size:15px;line-height:1.6}.lead h2{font-size:min(5.4vh,40px)}
 }
 /* upright closing picture: the line sits in the night sky, the land below carries the index */
-@media(max-aspect-ratio:4/5){footer{padding-top:84px}footer h2{font-size:clamp(32px,9.2vw,84px);line-height:1.36}:lang(en) footer h2{font-size:clamp(30px,8.2vw,72px)}:lang(en) footer h2 span{max-width:7.2em}footer::before{inset:0 0 50%;background:radial-gradient(77% 53% at 22% 32%,#101c3e99,#101c3e00)}footer::after{inset:56% 0 0}}
+@media(max-aspect-ratio:4/5){footer{padding-top:84px}footer h2{font-size:clamp(32px,9.2vw,84px);line-height:1.36}:lang(en) footer h2{font-size:clamp(30px,8.2vw,72px)}:lang(en) footer h2 span{max-width:7.2em}footer::before,:lang(en) footer::before{inset:0 0 54%;background:radial-gradient(80% 54% at 24% 36%,#1a1a409c,#241a4400)}}
 @media(min-aspect-ratio:4/5){:lang(en) .title{isolation:isolate}:lang(en) .title::before{content:"";position:absolute;pointer-events:none;z-index:-1;inset:-34% -26%;background:radial-gradient(closest-side,#1c2a3c80 35%,#1c2a3c00)}}
 /* the upright picture has its sky where the title sits, so the title turns to ink */
 @media(max-aspect-ratio:4/5){
@@ -387,6 +401,7 @@ select,textarea{display:block;width:100%;min-height:48px;padding:10px;border:1px
     </div>
     <div><h3 aria-level="2" data-en="Community needs. Youth-led solutions.">让社区提出问题，让青少年共创答案。</h3>
     <div class="go" style="margin-top:20px"><a class="btn" href="#needs"><span data-en="Explore community needs">探索社区需求</span><svg aria-hidden="true"><use href="#r"/></svg></a><a class="btn" href="#about"><span data-en="Our Story">我们的故事</span><svg aria-hidden="true"><use href="#r"/></svg></a></div></div>
+    <img class="isle" src="a/isle.webp" alt="" loading="lazy" width="1600" height="900">
   </div>
 </section>
 </div>
@@ -569,7 +584,8 @@ select,textarea{display:block;width:100%;min-height:48px;padding:10px;border:1px
     <p data-en="Explore conservation work across other watersheds.">了解其他流域的保护行动与公益实践。</p>
     <p class="fine" lang="en">Reference organisations, not confirmed partners.</p>
   </div>
-  <div>
+  <div class="stones" aria-hidden="true"><img src="a/st0.webp" alt="" loading="lazy"><img src="a/st1.webp" alt="" loading="lazy"><img src="a/st2.webp" alt="" loading="lazy"><img src="a/st3.webp" alt="" loading="lazy"></div>
+  <div class="list">
     <a href="https://www.riverfoundation.org.au/" target="_blank" rel="noopener noreferrer"><span data-en="International River Foundation">国际河流基金会</span><i lang="en">International River Foundation</i><svg aria-hidden="true"><use href="#o"/></svg></a>
     <a href="https://theriverstrust.org/" target="_blank" rel="noopener noreferrer"><span data-en="The Rivers Trust">河流信托</span><i lang="en">The Rivers Trust</i><svg aria-hidden="true"><use href="#o"/></svg></a>
     <a href="https://www.ern.org/ern-en/" target="_blank" rel="noopener noreferrer"><span data-en="European Rivers Network">欧洲河流网络</span><i lang="en">European Rivers Network</i><svg aria-hidden="true"><use href="#o"/></svg></a>
@@ -583,9 +599,8 @@ select,textarea{display:block;width:100%;min-height:48px;padding:10px;border:1px
   <canvas aria-hidden="true"></canvas>
   <h2><span data-en="Rivers know no borders.">江河无国界，</span><span data-en="Neither should our care.">守护无边界。</span></h2>
   <div>
-    <div class="idx" id="idx"></div>
-    <p class="fine" lang="en">Youth Yangtze community partnership, 2026. Child safeguarding. Community knowledge and image consent. Protection of sensitive ecological data.</p>
-    <p class="fine" lang="en">Volunteer enrolment is in development. Demo forms do not collect or send personal data. No public fundraising. Name, visual mark and outreach prospects remain subject to team approval.</p>
+    <div class="foot2"><p class="mark"><span data-en="Yangtze Together">一江共生</span><i lang="en">Yangtze Together</i></p><div class="idx" id="idx"></div></div>
+    <div class="notes" lang="en"><p class="fine">Youth Yangtze community partnership, 2026.</p><p class="fine">Child safeguarding. Community knowledge and image consent. Protection of sensitive ecological data.</p><p class="fine">Volunteer enrolment is in development. Demo forms do not collect or send personal data. No public fundraising.</p><p class="fine">Name, visual mark and outreach prospects remain subject to team approval.</p></div>
   </div>
 </footer>
 
@@ -633,11 +648,12 @@ const AREAS=[
  ['connection','连接','Connection','城乡伙伴、跨区域与国际交流','Rural and urban partners, regional and international youth exchange','a/a_connection.webp','#fff']];
 const THEMES=[
  ['江河净滩与减塑','River clean-ups and plastic reduction','在专业组织指导下，安全观察并分类记录岸边垃圾，倡导减少一次性用品。','Under qualified supervision, safely observe and record litter and promote reducing single-use products.'],
- ['废弃物再生 · 水波波','Waste Reimagined · Shuibobo','重新认识废弃物的价值，通过创意设计、再利用与公众教育，探索更可持续的生活方式。','Rediscover the value of discarded materials through creative reuse and public education.','waste'],
+ ['废弃物再生 · 水波波','Waste Reimagined · Shuibobo','重新认识废弃物的价值，通过创意设计、再利用与公众教育，探索更可持续的生活方式。','Rediscover the value of discarded materials through creative reuse and public education.','waste'],
  ['生物多样性观察','Biodiversity observation','在导师指导下记录常见动植物，尊重野生动物与栖息地。','Observe common species with expert guidance and respect wildlife and habitats.'],
  ['长江文化传承','Living heritage of the Yangtze','经当地居民授权，记录江河故事、传统生态知识与非遗文化。','Document river stories, traditional ecological knowledge and living heritage with local consent.'],
  ['社区自然教育','Community nature education','与社区共创自然课堂、科普材料，让更多人认识人与江河的关系。','Co-create learning resources with communities to deepen understanding of rivers.'],
  ['校园与公众倡导','School and public outreach','在学校和身边社区分享环保知识，发起可持续的日常行动。','Share conservation knowledge and promote sustainable everyday action in schools and communities.']];
+const TOYS=['a/t0.webp','a/t1.webp','a/t2.webp','a/t3.webp','a/t4.webp','a/t5.webp'];
 const NEEDS=[
  ['nature','共创社区自然观察手册','Co-create a nature field guide','与当地讲解员和青少年共同记录常见植物，开发社区可使用的自然课堂材料。','Work with local guides and youth to document common plants and develop usable learning materials.','科学 / 插画 / 翻译','Science / Illustration / Translation','1 套经社区验收的手册','One community-approved guide'],
  ['culture','记录传统生态知识与地方故事','Document local ecological knowledge','经居民授权开展口述史采访，整理可由社区管理的数字档案。','Interview residents with consent and create a community-managed digital archive.','采访 / 音乐 / 摄影','Interviews / Music / Photography','1 份授权档案及社区副本','One consented archive and community copy'],
@@ -661,7 +677,11 @@ const L=a=>a[en?1:0],bi=a=>`data-zh="${a[0]}" data-en="${a[1]}"`;
 const roll=$('#roll'),paint=$('#paint'),day=$('#day'),sec=$('#communities'),head=$('#top'),nav=$('#nav'),menu=$('#menu');
 const pic=Object.assign(new Image(),{alt:''});$('#prof').prepend(pic);
 const ar='<svg aria-hidden="true"><use href="#r"/></svg>',tx=(t,a,b,x='')=>`<${t}${x} data-en="${b}">${a}</${t.split(' ')[0]}>`,fn=t=>`<p class="fine" lang="en">${t}</p>`;
-$$('.leaves').forEach(u=>u.innerHTML=THEMES.map(t=>`<li>${tx('h3 class="v"',t[0],t[1])}${tx('p',t[2],t[3])}<a class="more" href="#${t[4]||(u.closest('#p-home')?'volunteer':'join')}">${t[4]?tx('span','探索废弃物再生','Explore reuse'):tx('span','了解志愿参与','Volunteer')}${ar}</a></li>`).join(''));
+$$('.leaves').forEach(u=>u.innerHTML=THEMES.map((t,i)=>`<li style="--k:${i}"><div class="toy"><img src="${TOYS[i]}" alt="" loading="lazy" width="640" height="640"></div>${tx('h3',t[0],t[1])}${tx('p',t[2],t[3])}<a class="more" href="#${t[4]||(u.closest('#p-home')?'volunteer':'join')}">${t[4]?tx('span','探索废弃物再生','Explore reuse'):tx('span','了解志愿参与','Volunteer')}${ar}</a></li>`).join(''));
+// one full wave of river, seamless at both ends
+{const w=(a,b,c)=>Array.from({length:61},(_,i)=>{const u=i/60*2*Math.PI;return i*20+' '+(150-a*Math.sin(u)+b*(1+.35*Math.cos(u+c))).toFixed(1)}),st=[[34,-62,0,'#fff',.75],[31,-40,.9,'#2f6f9f',.35],[29,-14,1.7,'#fff',.9],[31,12,2.6,'#2f6f9f',.4],[33,36,3.4,'#fff',.6],[30,58,4.4,'#2f6f9f',.3]];
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" preserveAspectRatio="none"><defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#8fbccb" stop-opacity=".15"/><stop offset=".45" stop-color="#6ba3bf" stop-opacity=".62"/><stop offset="1" stop-color="#8fbccb" stop-opacity=".12"/></linearGradient></defs><path fill="url(#g)" d="M${w(34,-72,0).join('L')}L${w(30,70,4.4).reverse().join('L')}Z"/>${st.map(s=>`<path fill="none" stroke="${s[3]}" stroke-opacity="${s[4]}" stroke-width="1.6" d="M${w(...s).join('L')}"/>`).join('')}</svg>`;
+ document.documentElement.style.setProperty('--flow',`url("data:image/svg+xml,${encodeURIComponent(svg)}")`)}
 $('#projects').innerHTML=PROJECTS.map((p,i)=>`<li><div>${tx('h3 aria-level="2"',p[1],p[2])}${fn(i?'Proposed, unconfirmed':'Public action theme')}</div>${tx('p',p[3],p[4])}<button class="more" data-project="${i}">${tx('span','查看项目档案','View project profile')}${ar}</button></li>`).join('');
 $('#areacards').innerHTML=AREAS.map(a=>`<li><div class="hang"><img src="${a[5]}" alt="" loading="lazy">${tx('h3 class="v"',a[1],a[2],` style="color:${a[6]}"`)}</div>${tx('p',a[3],a[4])}<button class="more" data-area="${a[0]}">${tx('span','查看相关需求','Explore needs')}${ar}</button></li>`).join('');
 $('#who').innerHTML=ROLES.slice(0,6).map(r=>`<button data-form="${r[0]}">${tx('b',r[1],r[2])}${tx('span',r[3],r[4])}</button>`).join('');
@@ -672,7 +692,7 @@ $('#idx').innerHTML=nav.innerHTML;
 $('#meet').innerHTML=`<svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">${RIVERS.map(([,,y],i)=>{let d='';for(let k=0;k<=90;k++){const u=k/90,e=u*u*(3-2*u),w=(1-u)**1.2*Math.min(1,u*5);d+=(k?'L':'M')+(u*1000).toFixed(1)+' '+(y+(50-y)*e+w*(2.6*Math.sin(u*(15+i*2.3)+i*1.7)+1.2*Math.sin(u*37+i))).toFixed(2)}return `<path d="${d}"/>`}).join('')}</svg><ul>${RIVERS.map(r=>tx('li',r[0],r[1],` style="--y:${r[2]}"`)).join('')}</ul>`;
 // one hundred strings: lengths follow a ridge and its reflection, colours follow the hours of the scroll
 $$('.strings').forEach(v=>v.innerHTML=Array.from({length:100},(_,i)=>{const u=i/99,r=.5+.5*Math.sin(u*9+1)*Math.cos(u*4.1),h=26+150*r**1.4+46*Math.abs(Math.sin(i*2.4))*r+16*Math.abs(Math.sin(i*5.7)),C=[[226,138,112],[206,150,44],[74,128,112],[214,104,58],[38,62,110]],f=u*4,k=Math.min(3,Math.floor(f)),c=C[k].map((a,j)=>Math.round(a+(C[k+1][j]-a)*(f-k)));return `<line x1="${5+i*10}" x2="${5+i*10}" y1="${(190-h).toFixed(1)}" y2="${(190+h*.42).toFixed(1)}" stroke="rgb(${c})"/>`}).join(''));
-paint.insertAdjacentHTML('beforeend',S.map((s,i)=>`<span class="snap" style="left:calc(var(--W)*${small.matches?s.m:s.a})"></span><article class="stop" style="--a:${s.a};--m:${s.m};--mist:${s.mist};--mist2:${s.m2};color:${s.ink}"><h3 class="v" ${bi(s.n)}>${s.n[0]}</h3><div><p class="fine" lang="en" style="color:inherit">${STAT[s.first||0]}</p><p ${bi(s.t)}>${s.t[0]}</p><button class="btn" data-i="${i}"><span data-en="View example profile">查看区域档案示例</span><svg aria-hidden="true"><use href="#r"/></svg></button></div></article>`).join(''));
+paint.insertAdjacentHTML('beforeend',S.map((s,i)=>`<article class="stop" style="--a:${s.a};--m:${s.m};--mist:${s.mist};--mist2:${s.m2};color:${s.ink}"><h3 class="v" ${bi(s.n)}>${s.n[0]}</h3><div><p class="fine" lang="en" style="color:inherit">${STAT[s.first||0]}</p><p ${bi(s.t)}>${s.t[0]}</p><button class="btn" data-i="${i}"><span data-en="View example profile">查看区域档案示例</span><svg aria-hidden="true"><use href="#r"/></svg></button></div></article>`).join(''));
 day.innerHTML=`<svg viewBox="0 0 500 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34Q250 -18 500 34"/></svg><span id="orb"></span>`+S.map((s,i)=>`<button data-i="${i}"><i ${bi(s.d)}>${s.d[0]}</i><span ${bi(s.r)}>${s.r[0]}</span></button>`).join('');
 $('#flock').innerHTML=[[0,60],[34,46],[30,78],[70,32],[64,94],[108,20],[150,10]].map(([x,y],k)=>`<path style="--k:${k}" d="M${280-x-22} ${y}q6-9 11-1q5-8 11 1"/>`).join('');
 
@@ -696,19 +716,17 @@ $('#lang').onclick=()=>{en=!en;document.documentElement.lang=en?'en':'zh-CN';
  roll.setAttribute('aria-label',L(['长江区域长卷','Yangtze region scroll']));still()};
 $('#pause').onclick=()=>{paused=!paused;still()};still();
 
-// The scroll. With a mouse, scrolling down travels the river; on touch it is swiped sideways.
-const fine=matchMedia('(min-width:900px) and (pointer:fine)');
-let pin=false,x=0,river=false;
+// The scroll. Scrolling down travels the river, on every screen; a sideways swipe does the same. Only the skip button leaves early.
+let x=0,river=false;const pace=()=>small.matches?.6:.65; // page pixels per river pixel
 const max=()=>roll.scrollWidth-roll.clientWidth;
 // the last picture stops where its words and the moon are both in view
 const wide=()=>paint.offsetHeight*1.7,A=i=>small.matches?S[i].m:i==4?Math.max(3.98,4.62-.72*roll.clientWidth/wide()):S[i].a;
 const at=i=>i<0?0:Math.min(max(),paint.offsetLeft-roll.offsetLeft+wide()*A(i));
-const want=()=>Math.max(0,Math.min(max(),scrollY-sec.offsetTop));
-function layout(){if(!roll.clientWidth)return;const i=cur,inside=pin&&river;paint.style.setProperty('--e',Math.min(5,A(4)+roll.clientWidth/wide()));$$('.stop').forEach((e,k)=>e.style.setProperty('--a',A(k)));pin=fine.matches&&!calm;document.body.classList.toggle('pin',pin);
- sec.style.height=pin?$('.stick').offsetHeight+max()+'px':'';
- $$('.snap').forEach((e,k)=>e.style.left=`calc(var(--W)*${A(k)})`);
- if(inside)scrollTo({top:sec.offsetTop+at(i),behavior:'instant'});if(pin)x=roll.scrollLeft=want();sync()}
-const go=i=>{i=Math.max(0,Math.min(4,i));const b=calm?'auto':'smooth';pin?scrollTo({top:sec.offsetTop+at(i),behavior:b}):roll.scrollTo({left:at(i),behavior:b})};
+const want=()=>Math.max(0,Math.min(max(),(scrollY-sec.offsetTop)/pace()));
+function layout(){if(!roll.clientWidth)return;const i=cur,inside=river;paint.style.setProperty('--e',Math.min(5,A(4)+roll.clientWidth/wide()));$$('.stop').forEach((e,k)=>e.style.setProperty('--a',A(k)));
+ sec.style.height=$('.stick').offsetHeight+max()*pace()+innerHeight*.3+'px'; // the last picture rests a moment before the page moves on
+ if(inside)scrollTo({top:sec.offsetTop+at(i)*pace(),behavior:'instant'});x=roll.scrollLeft=want();sync()}
+const go=i=>{i=Math.max(0,Math.min(4,i));scrollTo({top:sec.offsetTop+at(i)*pace(),behavior:calm?'auto':'smooth'})};
 function sync(){if(!roll.clientWidth)return;const p=roll.scrollLeft;let f=0;for(let i=0;i<4;i++){const a=i?at(i):0,b=at(i+1);if(p>=a)f=i+Math.min(1,(p-a)/Math.max(1,b-a))}
  cur=Math.round(f);const u=(f+.5)/5,k=Math.min(3,Math.floor(f)),q=f-k,o=$('#orb');
  o.style.transform=`translate(${u*day.clientWidth}px,${(1-u)*(1-u)*34-2*u*(1-u)*18+u*u*34}px)`;
@@ -716,16 +734,18 @@ function sync(){if(!roll.clientWidth)return;const p=roll.scrollLeft;let f=0;for(
  $$('#day button').forEach((b,i)=>i==cur?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
  $('#prev').disabled=cur==0;$('#next').disabled=cur==4;tone()}
 const marks=$$('[data-t]');
-function tone(){river=page.id=='p-home'&&scrollY>sec.offsetTop&&scrollY<=sec.offsetTop+max()+2;let t='solid';
+function tone(){river=page.id=='p-home'&&scrollY>sec.offsetTop&&scrollY<=sec.offsetTop+max()*pace()+2;let t='solid';
  for(const e of marks){const r=e.getBoundingClientRect();if(r.height&&r.top<=34)t=e.dataset.t=='hero'&&r.bottom<r.height*.45?'ink':e.dataset.t}
  head.dataset.tone=t=='day'?TONE[cur]:t}
 roll.addEventListener('scroll',sync,{passive:true});addEventListener('scroll',tone,{passive:true});
-let lt=0;const ease=now=>{const dt=now-lt;lt=now;if(pin){const w=want();if(Math.abs(w-x)>.3){x+=(w-x)*(1-Math.exp(-dt/95));roll.scrollLeft=x}else if(x!=w){x=w;roll.scrollLeft=w}}requestAnimationFrame(ease)};requestAnimationFrame(ease);
-const ro=new ResizeObserver(layout);ro.observe(roll);fine.addEventListener('change',layout);
+let lt=0;const ease=now=>{const dt=now-lt;lt=now;{const w=want();if(!calm&&Math.abs(w-x)>.3){x+=(w-x)*(1-Math.exp(-dt/95));roll.scrollLeft=x}else if(x!=w){x=w;roll.scrollLeft=w}}requestAnimationFrame(ease)};requestAnimationFrame(ease);
+const ro=new ResizeObserver(layout);ro.observe(roll);
+roll.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();scrollBy({top:e.deltaX*pace(),behavior:'instant'})}},{passive:false});
+let sx=null;roll.addEventListener('pointerdown',e=>sx=e.pointerType=='touch'?e.clientX:null);roll.addEventListener('pointermove',e=>{if(sx!=null){scrollBy({top:(sx-e.clientX)*1.3*pace(),behavior:'instant'});sx=e.clientX}});for(const t of ['pointerup','pointercancel'])roll.addEventListener(t,()=>sx=null);
 day.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
 $('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
 roll.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d&&e.target==roll){e.preventDefault();go(cur+d)}};
-roll.addEventListener('focusin',e=>{const b=e.target.closest('.stop .btn');if(b&&pin&&b.matches(':focus-visible')&&+b.dataset.i!=cur)go(+b.dataset.i)});
+roll.addEventListener('focusin',e=>{const b=e.target.closest('.stop .btn');if(b&&b.matches(':focus-visible')&&+b.dataset.i!=cur)go(+b.dataset.i)});
 
 // Menu
 const shut=v=>{const o=nav.classList.toggle('open',v);head.classList.toggle('open',o);menu.setAttribute('aria-expanded',o)};
@@ -756,7 +776,7 @@ $('#form').onsubmit=e=>{e.preventDefault();e.target.reset();$('#ask').close();to
 
 // Living pictures: the still picture stays underneath, so without WebGL the page is simply still.
 const FS=`#version 300 es
-precision highp float;out vec4 o;uniform sampler2D I,M;uniform vec2 R,Q;uniform float T,E,N;
+precision highp float;out vec4 o;uniform sampler2D I,M;uniform vec2 R,Q;uniform float T,E,N;uniform vec3 C;uniform vec4 P[20];
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
 float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*n(p);p=p*2.03+7.1;a*=.5;}return s;}
@@ -766,6 +786,10 @@ void main(){vec2 u=gl_FragCoord.xy/R;float ra=R.x/R.y,qa=Q.x/Q.y;u=(u-.5)*(ra>qa
  vec3 c=texture(I,v+m.r*vec2(w*.0030,w*.0016)*near*(1.-N)).rgb;
  c+=m.r*smoothstep(.45,1.,w)*vec3(.22,.17,.14)*near*(1.-N*.45);
  if(N>.5){vec3 g=max(c-textureLod(I,v,4.).rgb,0.);float k=n(v*vec2(Q.x/Q.y,1.)*210.+vec2(0.,T*.9))*n(v*95.-T*.5);c+=g*(k*3.4-.75)*(1.-m.r)*step(.06,max(g.r,g.b))*(1.-smoothstep(.32,.37,v.y)+smoothstep(.58,.62,v.y));}
+ if(C.z>.002){vec2 as=vec2(Q.x/Q.y,1.),q=(v-C.xy)*as;float r=length(q),k=C.z*exp(-r*r*34.); // stars, lamps and river wake around the pointer
+  vec2 s=5./vec2(textureSize(I,0));vec3 near2=max(textureLod(I,v,.5).rgb-.25*(textureLod(I,v+s,2.).rgb+textureLod(I,v-s,2.).rgb+textureLod(I,v+s*vec2(1,-1),2.).rgb+textureLod(I,v-s*vec2(1,-1),2.).rgb)-.03,0.);c+=near2*k*(4.2+1.6*sin(T*3.+v.x*80.))*(1.-m.r)*(1.-smoothstep(.32,.37,v.y)+smoothstep(.58,.62,v.y));
+  c+=k*(m.r*(.20+.16*sin(r*120.-T*5.))+.11)*mix(vec3(.62,.70,1.),vec3(1.,.74,.50),smoothstep(.2,.5,v.y));}
+ for(int i=0;i<20;i++){vec4 p=P[i];if(p.w<=0.)continue;vec2 q=(v-p.xy)*vec2(Q.x/Q.y,1.);float e=dot(q,q)/(p.w*p.w);if(e<90.)c+=mix(vec3(.86,.90,1.),vec3(1.,.70,.38),smoothstep(.22,.55,p.y))*p.z*(exp(-e*1.6)*1.1+.16*exp(-e*.09));}
  float d=fb(vec2(u.x*qa*2.6-T*.020,v.y*9.+T*.004))*fb(vec2(u.x*qa*1.3-T*.011,v.y*4.)+3.);
  float a=smoothstep(.16,.46,d)*smoothstep(.30,.75,m.g)*smoothstep(1.02,.86,m.g)*(1.-m.r*.6);
  c=mix(c,N>.5?mix(vec3(.52,.50,.68),vec3(.98,.74,.64),exp(-pow((u.x-.47)*3.,2.))):mix(vec3(.80,.85,.91),vec3(1.,.90,.84),smoothstep(.35,.7,u.x)),a*mix(.62,.14,N));
@@ -774,16 +798,24 @@ const living=async(box,night,mask)=>{const cv=box.querySelector('canvas'),g=cv.g
  const load=s=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=s});
  const pr=g.createProgram();for(const [t,s] of [[g.VERTEX_SHADER,'#version 300 es\nvoid main(){gl_Position=vec4(vec2(gl_VertexID==1?3:-1,gl_VertexID==2?3:-1),0,1);}'],[g.FRAGMENT_SHADER,FS]]){const k=g.createShader(t);g.shaderSource(k,s);g.compileShader(k);g.attachShader(pr,k)}
  g.linkProgram(pr);if(!g.getProgramParameter(pr,g.LINK_STATUS)){console.error(g.getProgramInfoLog(pr));cv.remove();return}
- g.useProgram(pr);const u=k=>g.getUniformLocation(pr,k),uR=u('R'),uQ=u('Q'),uT=u('T'),uE=u('E');g.uniform1f(u('N'),night);g.uniform1i(u('I'),0);g.uniform1i(u('M'),1);
+ g.useProgram(pr);const u=k=>g.getUniformLocation(pr,k),uR=u('R'),uQ=u('Q'),uT=u('T'),uE=u('E'),uC=u('C'),uP=u('P');g.uniform1f(u('N'),night);g.uniform1i(u('I'),0);g.uniform1i(u('M'),1);
  const tex=(i,im)=>{g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,g.createTexture());g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,im);for(const k of [g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T])g.texParameteri(g.TEXTURE_2D,k,g.CLAMP_TO_EDGE);g.generateMipmap(g.TEXTURE_2D)};
  const mq=matchMedia('(max-aspect-ratio:4/5)');let size=[1,1],ready=false;
  const pick=async()=>{const k=+mq.matches,[a,b]=await Promise.all([load(k?box.querySelector('source').srcset:box.querySelector('img').getAttribute('src')),load(mask[k])]);tex(0,a);tex(1,b);size=[a.width,a.height];ready=true};
  await pick();mq.addEventListener('change',pick);
  let on=true,last=0,t=20,t0=performance.now();const see=new IntersectionObserver(e=>on=e[0].isIntersecting);see.observe(cv);
+ // lantern: lights leave the pointer as it moves and drift up towards the Milky Way
+ let glow=0,aim=0,hx=.5,hy=.5,px=.5,py=.5,lx=0,ly=0,seen=0;const fly=[],buf=new Float32Array(80);
+ const spot=e=>{const b=cv.getBoundingClientRect(),ra=b.width/b.height,qa=size[0]/size[1];return[((e.clientX-b.left)/b.width-.5)*(ra>qa?1:ra/qa)+.5,((e.clientY-b.top)/b.height-.5)*(ra>qa?qa/ra:1)+.5]};
+ const light=(X,Y)=>{if(fly.length>19)fly.shift();fly.push({x:X,y:Y,t:performance.now(),l:3600+Math.random()*2600,s:.0024+.0036*Math.random()**2,a:Math.random()*6.3,r:.10+Math.random()*.16})};
+ if(night){box.addEventListener('pointermove',e=>{if(paused)return;[px,py]=spot(e);if(aim==0&&glow<.02){hx=px;hy=py}aim=1;seen=performance.now();if(Math.hypot(e.clientX-lx,e.clientY-ly)>26){lx=e.clientX;ly=e.clientY;light(px,py)}},{passive:true});box.addEventListener('pointerleave',()=>aim=0);
+  box.addEventListener('pointerdown',e=>{if(paused)return;const p=spot(e);for(let i=0;i<5;i++)light(p[0]+(Math.random()-.5)*.03,p[1]+(Math.random()-.5)*.03)},{passive:true})}
  const draw=now=>{requestAnimationFrame(draw);if(!on||!ready||now-last<30)return;const dt=Math.min(80,now-last);last=now;if(!paused)t+=dt/1000;
   const k=Math.min(devicePixelRatio||1,Math.sqrt(2.6e6/(cv.clientWidth*cv.clientHeight))),W=Math.round(cv.clientWidth*k),H=Math.round(cv.clientHeight*k);
   if(cv.width!=W||cv.height!=H){cv.width=W;cv.height=H}g.viewport(0,0,W,H);
-  const e=calm?1:Math.min(1,(now-t0)/3200);g.uniform2f(uR,W,H);g.uniform2f(uQ,...size);g.uniform1f(uT,t);g.uniform1f(uE,1-(1-e)**3);g.drawArrays(g.TRIANGLES,0,3)};
+  const e=calm?1:Math.min(1,(now-t0)/3200);g.uniform2f(uR,W,H);g.uniform2f(uQ,...size);g.uniform1f(uT,t);g.uniform1f(uE,1-(1-e)**3);
+  if(night){if(now-seen>2500)aim=0;const z=1-Math.exp(-dt/160);glow+=((paused?0:aim)-glow)*z*.6;hx+=(px-hx)*z;hy+=(py-hy)*z;g.uniform3f(uC,hx,hy,glow);
+   buf.fill(0);fly.forEach((f,i)=>{const k=(now-f.t)/f.l;if(k<1&&!paused)buf.set([f.x+(.62-f.x)*.10*k*k+.010*Math.sin(k*7+f.a)*k,f.y-f.r*k*(1.4-.4*k),Math.min(1,k*9)*(1-k)**1.5,f.s*(1-.35*k)],i*4)});g.uniform4fv(uP,buf)}g.drawArrays(g.TRIANGLES,0,3)};
  requestAnimationFrame(draw)};
 living($('#home'),0,['a/herom.jpg','a/tallm.jpg']);
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();living($('#end'),1,['a/endm.jpg','a/endtm.jpg'])}},{rootMargin:'900px'}).observe($('#end'));
