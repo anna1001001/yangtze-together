@@ -242,23 +242,26 @@ select,textarea{display:block;width:100%;min-height:48px;padding:10px;border:1px
  header.open{color:var(--ink)!important}#start .duo{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 6vw}#start .duo>div+div{grid-column:2;margin:24px 0 0}.isle{grid-area:3/1/4/3;width:calc(100% + var(--gut)*2);margin:-5% calc(var(--gut)*-1) -5%}.leaves{--n:3}.leaves li:nth-child(4)::before{content:"";background-position-x:calc(var(--e) - 100cqw/3)}.leaves li{--toy:min(33vw,320px);padding-bottom:34px}.rows li{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}.rows li>:last-child{grid-column:2;justify-self:start}
 }
 @media(max-width:760px){
- :root{--rail:150px}
+ /* phone: the scroll fits the screen exactly, the painting becomes a band you see whole, and the words sit on the paper beneath it */
+ :root{--rail:150px;--gut:max(6vw,22px);--H:max(360px,calc(100vh - var(--rail)));--P:max(200px,min(calc(var(--H) - 220px),118vw));--W:calc(var(--P)*1.7)}
+ @supports(height:100svh){:root{--H:max(360px,calc(100svh - var(--rail)))}}
+ .stick{min-height:0}.paint{background:var(--paper)}.paint>img{height:var(--P)}
  header[data-tone=hero] .logo{font-size:19px;padding:22px 13px 18px}
  .title{left:calc(var(--gut) + 72px)}
  .foot{grid-template:"p p" auto "b d" auto "c c" auto/minmax(0,1fr) auto;gap:16px 20px;padding-bottom:6px}.say{display:contents}.say p{grid-area:p}.say .btn{grid-area:b;align-self:center;justify-self:start}.disc{grid-area:d}.cap{grid-area:c;flex-wrap:nowrap}.cap .fine{font-size:11px}.cap button{flex:none}
  .disc{width:104px;height:104px;font-size:16px}
  .lead{width:78vw}h2{font-size:min(6.4vh,50px)}
- .stop{top:84px;left:calc(var(--W)*var(--m) + var(--gut));flex-direction:column;align-items:flex-start;gap:0;height:calc(var(--H) - 84px - 20px);justify-content:space-between}
- .stop h3{font-size:min(7.4vh,58px)}
+ .stop{--t:84px;top:var(--t);left:calc(var(--W)*var(--a) + var(--gut));flex-direction:column;align-items:flex-start;gap:0;height:calc(var(--H) - 84px - 20px);justify-content:space-between}
+ .stop h3{font-size:clamp(26px,calc((var(--P) - 96px)/5.4),48px)}
  :lang(en) .stop{justify-content:space-between}
  .stop::before{display:none}.stop h3{position:relative;z-index:0}.stop h3::before{content:"";position:absolute;z-index:-1;inset:-14% -75%;background:radial-gradient(closest-side,var(--mist) 30%,transparent)}:lang(en) .stop h3::before{inset:-60% -20%}
- .stop>div{padding:14px 16px 16px;margin:0 -4px;background:var(--mist2);width:calc(100% + 8px)}
+ .stop>div{position:absolute;left:0;top:calc(var(--P) - var(--t) + clamp(18px,4vh,40px));color:var(--ink);width:100%}
  :lang(en) .stop p,:lang(en) .stop:nth-of-type(n+4) h3{max-width:none}:lang(en) #day button i{font-size:15px}
  .stop p{font-size:16px}.stop .btn{margin-top:10px}
- .boat{left:calc(var(--W)*4.66);top:61%}.birds{left:calc(var(--W)*3.44);top:33%;width:calc(var(--H)*.24)}
+ .boat{top:calc(var(--P)*.77);width:calc(var(--P)*.15)}.birds{top:calc(var(--P)*.24);width:calc(var(--P)*.36)}
  .rail{grid-template-columns:minmax(0,1fr);padding:0 10px}.rail>button{display:none}
  #day button{font-size:13px;min-height:78px}#day button i{font-size:16px}
- .rail .fine{grid-column:1;margin:4px 0 0;font-size:11px;line-height:1.35;text-align:left;padding:0 100px 0 6px;min-height:32px;display:flex;align-items:center}.skip{position:absolute;right:4px;bottom:6px;min-height:44px;font-size:14px;gap:4px}
+ .rail .fine{grid-column:1;margin:4px 0 0;font-size:11px;line-height:1.35;text-align:left;padding:0 116px 0 6px;min-height:32px;display:flex;align-items:center}.skip{position:absolute;right:10px;bottom:10px;min-height:44px;padding:0 12px;border:1px solid currentColor;background:var(--paper);font-size:14px;gap:6px}
  .duo,.head,.hear,.five,:lang(en) .five,.safe,:lang(en) .safe,.tale,.defs,.defs.three{grid-template-columns:minmax(0,1fr)}
  .sec{padding-top:72px;padding-bottom:72px}.sec h2{font-size:clamp(28px,8.6vw,48px)}:lang(en) .sec h2{font-size:clamp(28px,8.2vw,46px)}.more{font-size:15px;gap:8px}.band{--bh:max(430px,66svh)!important}.band+.sec{padding-top:26px}
  .band h1{font-size:min(46px,calc((var(--bh) - 136px)/var(--c)/1.07))}
@@ -282,7 +285,7 @@ select,textarea{display:block;width:100%;min-height:48px;padding:10px;border:1px
 @media(max-width:1180px) and (max-height:560px){nav.open{flex-flow:row wrap;justify-content:flex-end;gap:0 30px;padding-top:70px}}
 @media(max-height:720px) and (min-width:761px){:lang(zh) .lead{flex-direction:row-reverse;align-items:flex-end}:lang(zh) .lead h2{align-self:flex-start;flex:none}}
 @media(max-height:700px) and (max-width:760px){
- .stop{top:63px;height:calc(var(--H) - 83px)}:lang(en) .stop h3{font-size:30px}.birds{top:36%}
+ .stop{--t:63px;height:calc(var(--H) - 83px)}:lang(en) .stop h3{font-size:30px}
 }
 @media(max-width:374px){
  :root{--rail:162px}:root:lang(en){--rail:172px}nav a{font-size:20px;line-height:46px}.rail{padding:0 3px}:lang(en) #day button i{font-size:14px}
@@ -720,7 +723,7 @@ $('#pause').onclick=()=>{paused=!paused;still()};still();
 let x=0,river=false;const pace=()=>small.matches?.6:.65; // page pixels per river pixel
 const max=()=>roll.scrollWidth-roll.clientWidth;
 // the last picture stops where its words and the moon are both in view
-const wide=()=>paint.offsetHeight*1.7,A=i=>small.matches?S[i].m:i==4?Math.max(3.98,4.62-.72*roll.clientWidth/wide()):S[i].a;
+const wide=()=>paint.firstElementChild.getBoundingClientRect().width-1,A=i=>small.matches?Math.min(S[i].m,5-roll.clientWidth/wide()):i==4?Math.max(3.98,4.62-.72*roll.clientWidth/wide()):S[i].a;
 const at=i=>i<0?0:Math.min(max(),paint.offsetLeft-roll.offsetLeft+wide()*A(i));
 const want=()=>Math.max(0,Math.min(max(),(scrollY-sec.offsetTop)/pace()));
 function layout(){if(!roll.clientWidth)return;const i=cur,inside=river;paint.style.setProperty('--e',Math.min(5,A(4)+roll.clientWidth/wide()));$$('.stop').forEach((e,k)=>e.style.setProperty('--a',A(k)));
